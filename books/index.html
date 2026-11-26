@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>本棚ノート</title>
+<meta name="description" content="実際に買って読んだ漫画と本だけを紹介する個人の本棚">
+<meta property="og:title" content="本棚ノート">
+<meta property="og:description" content="実際に買って読んだ漫画と本だけを紹介する個人の本棚">
+<style>
+:root{--bg:#f7f4ee;--card:#fff;--ink:#22201c;--muted:#6f6a61;--line:#e4ded3;--accent:#c2410c;--btn:#22201c;--btnink:#fff;--star:#d97706}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15140f;--card:#1f1d18;--ink:#eeeae2;--muted:#a49e93;--line:#34312a;--accent:#fb923c;--btn:#eeeae2;--btnink:#15140f;--star:#fbbf24}}
+:root[data-theme="dark"]{--bg:#15140f;--card:#1f1d18;--ink:#eeeae2;--muted:#a49e93;--line:#34312a;--accent:#fb923c;--btn:#eeeae2;--btnink:#15140f;--star:#fbbf24}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Sans","Noto Sans JP",system-ui,sans-serif;line-height:1.7}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+header{padding:48px 0 24px;border-bottom:1px solid var(--line)}
+h1{margin:0;font-size:clamp(28px,5vw,40px);letter-spacing:.04em}
+.tag{margin:4px 0 0;color:var(--muted)}
+.pr{display:inline-block;margin-top:12px;font-size:12px;border:1px solid var(--line);border-radius:4px;padding:2px 8px;color:var(--muted)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0}
+.tools input{flex:1 1 220px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit}
+.chip{padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--btn);color:var(--btnink);border-color:var(--btn)}
+.notice{background:var(--card);border:1px dashed var(--accent);border-radius:8px;padding:12px 16px;margin-bottom:16px;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;padding-bottom:48px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.spine{height:6px;border-radius:3px}
+.genre{font-size:12px;color:var(--muted)}
+.card h2{margin:0;font-size:18px;line-height:1.4}
+.author{margin:0;color:var(--muted);font-size:14px}
+.stars{color:var(--star);letter-spacing:2px}
+.comment{margin:0;font-size:15px;flex:1}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.actions a,.actions button{flex:1;text-align:center;padding:10px;border-radius:8px;font:inherit;font-size:14px;text-decoration:none;cursor:pointer;border:1px solid var(--btn)}
+.buy{background:var(--btn);color:var(--btnink)}
+.share{background:transparent;color:var(--ink)}
+.empty{color:var(--muted);padding:48px 0;text-align:center}
+footer{border-top:1px solid var(--line);padding:24px 0 48px;color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1 id="title">本棚ノート</h1>
+  <p class="tag" id="tagline"></p>
+  <span class="pr">PR・アフィリエイト広告を含みます</span>
+</div></header>
+<main class="wrap">
+  <div class="tools">
+    <input id="q" type="search" placeholder="タイトル・作者で探す" aria-label="検索">
+    <div id="genres" class="tools" style="margin:0"></div>
+  </div>
+  <div id="notice"></div>
+  <div id="grid" class="grid"></div>
+</main>
+<footer><div class="wrap">
+  <p>Amazonのアソシエイトとして、当サイトは適格販売により収入を得ています。</p>
+  <p>掲載している感想は、運営者が自分で購入して読んだ本についての個人的なものです。価格や配信状況はリンク先のAmazonでご確認ください。</p>
+</div></footer>
+<script>
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let data, genre = 'すべて';
+
+function amazonUrl(b, tag) {
+  const t = encodeURIComponent(tag);
+  return b.asin
+    ? `https://www.amazon.co.jp/dp/${encodeURIComponent(b.asin)}?tag=${t}`
+    : `https://www.amazon.co.jp/s?k=${encodeURIComponent(b.title + ' ' + (b.author || ''))}&i=digital-text&tag=${t}`;
+}
+function hue(s) { let h = 0; for (const c of s) h = (h * 31 + c.codePointAt(0)) % 360; return h; }
+function postText(b) {
+  const stars = '★'.repeat(b.rating || 0);
+  const body = (b.comment || '').replace(/^【サンプル】/, '');
+  return `#PR 『${b.title}』${b.author ? '（' + b.author + '）' : ''} ${stars}\n${body.slice(0, 80)}${body.length > 80 ? '…' : ''}\n`;
+}
+
+function render() {
+  const q = document.getElementById('q').value.trim().toLowerCase();
+  const tag = data.site.associateTag;
+  const list = data.books.filter(b =>
+    (genre === 'すべて' || b.genre === genre) &&
+    (!q || (b.title + ' ' + (b.author || '')).toLowerCase().includes(q)));
+  document.getElementById('grid').innerHTML = list.length ? list.map((b, i) => `
+    <article class="card">
+      <div class="spine" style="background:hsl(${hue(b.title)} 55% 50%)"></div>
+      <span class="genre">${esc(b.genre || '')}</span>
+      <h2>${esc(b.title)}</h2>
+      <p class="author">${esc(b.author || '')}</p>
+      ${b.rating ? `<span class="stars" aria-label="評価${b.rating}">${'★'.repeat(b.rating)}${'☆'.repeat(5 - b.rating)}</span>` : ''}
+      <p class="comment">${esc(b.comment || '')}</p>
+      <div class="actions">
+        <a class="buy" href="${esc(amazonUrl(b, tag))}" target="_blank" rel="sponsored noopener">Amazonで見る</a>
+        <button class="share" data-i="${data.books.indexOf(b)}">Xでシェア</button>
+      </div>
+    </article>`).join('') : '<p class="empty">該当する本がありません</p>';
+}
+
+document.addEventListener('click', e => {
+  const btn = e.target.closest('.share'); if (!btn) return;
+  const b = data.books[btn.dataset.i];
+  const url = data.site.siteUrl || location.href;
+  window.open(`https://x.com/intent/post?text=${encodeURIComponent(postText(b))}&url=${encodeURIComponent(url)}`, '_blank', 'noopener');
+});
+
+fetch('books.json', {cache: 'no-store'}).then(r => r.json()).then(d => {
+  data = d;
+  document.title = d.site.title;
+  document.getElementById('title').textContent = d.site.title;
+  document.getElementById('tagline').textContent = d.site.tagline;
+  const notes = [];
+  if (!d.site.associateTag || d.site.associateTag === 'YOUR-TAG-22') notes.push('books.json の <code>associateTag</code> を自分のアソシエイトID（例: xxxx-22）に変えてください。');
+  if (d.books.some(b => b.sample)) notes.push('サンプルの本が表示されています。自分の本を追加したら <code>"sample": true</code> の項目を消してください。');
+  if (notes.length) document.getElementById('notice').innerHTML = `<div class="notice">${notes.join('<br>')}</div>`;
+  const gs = ['すべて', ...new Set(d.books.map(b => b.genre).filter(Boolean))];
+  const box = document.getElementById('genres');
+  box.innerHTML = gs.map(g => `<button class="chip" aria-pressed="${g === genre}">${esc(g)}</button>`).join('');
+  box.addEventListener('click', e => {
+    const c = e.target.closest('.chip'); if (!c) return;
+    genre = c.textContent;
+    box.querySelectorAll('.chip').forEach(x => x.setAttribute('aria-pressed', x === c));
+    render();
+  });
+  document.getElementById('q').addEventListener('input', render);
+  render();
+}).catch(() => {
+  document.getElementById('grid').innerHTML = '<p class="empty">books.json を読み込めませんでした</p>';
+});
+</script>
+</body>
+</html>

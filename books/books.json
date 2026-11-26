@@ -1,0 +1,38 @@
+{
+  "site": {
+    "title": "本棚ノート",
+    "tagline": "実際に買って読んだ漫画と本だけを紹介する個人の本棚",
+    "associateTag": "YOUR-TAG-22",
+    "xHandle": "",
+    "siteUrl": "https://blackeden.next-step.dev/books/"
+  },
+  "books": [
+    {
+      "sample": true,
+      "title": "吾輩は猫である",
+      "author": "夏目漱石",
+      "asin": "",
+      "genre": "小説",
+      "rating": 4,
+      "comment": "【サンプル】猫の目線で人間を皮肉る語り口が今読んでも新しい。少しずつ読むのにちょうどいい一冊。"
+    },
+    {
+      "sample": true,
+      "title": "銀河鉄道の夜",
+      "author": "宮沢賢治",
+      "asin": "",
+      "genre": "小説",
+      "rating": 5,
+      "comment": "【サンプル】静かで美しく、読み終えたあとにずっと余韻が残る物語。"
+    },
+    {
+      "sample": true,
+      "title": "走れメロス",
+      "author": "太宰治",
+      "asin": "",
+      "genre": "小説",
+      "rating": 4,
+      "comment": "【サンプル】短くて一気に読める。友情と信頼をまっすぐ描いた名作。"
+    }
+  ]
+}

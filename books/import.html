@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kindle本の取り込み</title>
+<meta name="robots" content="noindex">
+<style>
+:root{--bg:#f7f4ee;--card:#fff;--ink:#22201c;--muted:#6f6a61;--line:#e4ded3;--btn:#22201c;--btnink:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15140f;--card:#1f1d18;--ink:#eeeae2;--muted:#a49e93;--line:#34312a;--btn:#eeeae2;--btnink:#15140f}}
+:root[data-theme="dark"]{--bg:#15140f;--card:#1f1d18;--ink:#eeeae2;--muted:#a49e93;--line:#34312a;--btn:#eeeae2;--btnink:#15140f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Sans","Noto Sans JP",system-ui,sans-serif;line-height:1.8}
+.wrap{max-width:760px;margin:0 auto;padding:40px 16px}
+ol li{margin-bottom:12px}
+.bm{display:inline-block;padding:10px 18px;background:var(--btn);color:var(--btnink);border-radius:8px;text-decoration:none;font-weight:bold}
+code{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:1px 6px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:20px 0}
+</style>
+</head>
+<body><div class="wrap">
+<h1>Kindleで買った本を取り込む</h1>
+<p>あなたのブラウザで動くので、Amazonのパスワードを誰かに渡す必要はありません。本の一覧はAmazonに送られず、画面に表示されるだけです。</p>
+<div class="box">
+<ol>
+  <li>下のボタンをブックマークバーにドラッグします。<br>
+    <a class="bm" id="bm" href="#">Kindle本を書き出す</a></li>
+  <li>PCのブラウザで <a href="https://read.amazon.co.jp/kindle-library" target="_blank" rel="noopener">read.amazon.co.jp/kindle-library</a> を開いてログインします。</li>
+  <li>一覧を<strong>いちばん下までスクロール</strong>して、全部の本を読み込ませます。</li>
+  <li>ブックマークした「Kindle本を書き出す」をクリックします。JSONがクリップボードにコピーされます。</li>
+  <li><code>books.json</code> の <code>"books": [ ... ]</code> の中に貼り付け、紹介したい本だけ残して <code>genre</code>・<code>rating</code>・<code>comment</code> を書きます。</li>
+</ol>
+</div>
+<p>うまく取れない場合（Amazonの画面構成が変わった場合など）は、<a href="https://www.amazon.co.jp/hz/mycd/digital-console/contentlist/booksAll/dateDsc/" target="_blank" rel="noopener">コンテンツと端末の管理</a>でタイトルを見て手で追加できます。<code>asin</code> が空のときは、検索リンクが自動で作られます。</p>
+</div>
+<script>
+const code = `(()=>{
+const seen=new Set(),out=[];
+const add=(asin,title,author)=>{title=(title||'').trim();if(!title||seen.has(asin||title))return;seen.add(asin||title);
+out.push({title,author:(author||'').trim(),asin:asin||'',genre:'',rating:0,comment:''});};
+document.querySelectorAll('[id^="title-"]').forEach(el=>{const a=el.id.slice(6);const au=document.getElementById('author-'+a);add(a,el.textContent,au&&au.textContent);});
+if(!out.length)document.querySelectorAll('[id*="B0"],[data-asin]').forEach(el=>{const m=(el.dataset.asin||el.id).match(/B0[0-9A-Z]{8}/);if(!m)return;
+const t=el.querySelector('[class*="title" i],h2,h3,p');add(m[0],t&&t.textContent||el.getAttribute('aria-label'),'');});
+const json=JSON.stringify(out,null,2).replace(/^\\[\\n|\\n\\]$/g,'');
+const ta=document.createElement('textarea');ta.value=json;ta.style.cssText='position:fixed;inset:5% 5% auto;height:70vh;width:90vw;z-index:99999;font:12px monospace';
+document.body.appendChild(ta);ta.select();
+(navigator.clipboard?navigator.clipboard.writeText(json):Promise.reject()).then(()=>alert(out.length+'冊をコピーしました'),()=>{document.execCommand('copy');alert(out.length+'冊を表示しました。コピーして使ってください')});
+})()`;
+document.getElementById('bm').href = 'javascript:' + encodeURIComponent(code.replace(/\n/g, ''));
+document.getElementById('bm').addEventListener('click', e => { e.preventDefault(); alert('クリックせず、ブックマークバーへドラッグしてください'); });
+</script>
+</body>
+</html>
