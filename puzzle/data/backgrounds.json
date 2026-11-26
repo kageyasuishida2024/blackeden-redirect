@@ -1,0 +1,8 @@
+{
+  "workshop": { "name": "錬金工房", "css": "radial-gradient(120% 80% at 50% 0%, #ffcf9e 0%, #c9785a 45%, #4a2a3a 100%)" },
+  "town": { "name": "港町の広場", "css": "linear-gradient(180deg, #8fd3ff 0%, #c7ecff 45%, #f6e7c8 70%, #d9b38c 100%)" },
+  "fountain": { "name": "光の泉", "css": "radial-gradient(90% 70% at 50% 60%, #b8fff3 0%, #4fb6d6 40%, #1d3f6e 100%)" },
+  "fountain_dark": { "name": "濁った泉", "css": "radial-gradient(90% 70% at 50% 60%, #6b7a86 0%, #3a4656 45%, #141a26 100%)" },
+  "night": { "name": "夜の屋根の上", "css": "linear-gradient(180deg, #0b1030 0%, #2a2a6a 55%, #6a4a8a 100%)" },
+  "black": { "name": "暗転", "css": "#000" }
+}

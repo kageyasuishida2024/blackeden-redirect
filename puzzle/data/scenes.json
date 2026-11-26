@@ -1,0 +1,128 @@
+{
+  "prologue": {
+    "title": "プロローグ",
+    "lines": [
+      {"bg": "fountain_dark"},
+      {"text": "港町ルクシアの中心には、かつて七色に輝く「光の泉」があった。"},
+      {"text": "けれどある朝、泉は濁り、街から色が消えはじめた――。"},
+      {"bg": "workshop"},
+      {"show": "lumi", "pos": "center", "expr": "surprised"},
+      {"char": "lumi", "text": "た、大変！ 工房の結晶炉まで止まっちゃってる！"},
+      {"char": "lumi", "expr": "think", "text": "泉を元に戻すには、色の結晶を集めて調合するしかない…よね。"},
+      {"char": "lumi", "expr": "normal", "text": "ねえ、そこのあなた！ 手伝ってくれない？"},
+      {
+        "choice": [
+          {"text": "もちろん手伝う", "set": {"helpful": true}, "goto": "accept"},
+          {"text": "……結晶って何？", "goto": "ask"}
+        ]
+      },
+      {"label": "ask"},
+      {"char": "lumi", "expr": "smile", "text": "同じ色の結晶を3つ並べると、魔力がはじけて取り出せるの。"},
+      {"char": "lumi", "text": "やってみればすぐわかるよ。さ、行こう！"},
+      {"goto": "end"},
+      {"label": "accept"},
+      {"char": "lumi", "expr": "smile", "text": "ありがとう！ やっぱり頼りになりそうだと思ったんだ！"},
+      {"label": "end"},
+      {"char": "lumi", "expr": "normal", "text": "わたしはルミ。見習いの錬金術師。よろしくね！"}
+    ]
+  },
+  "tut_basic": {
+    "title": "チュートリアル：基本",
+    "lines": [
+      {"show": "lumi", "pos": "left", "expr": "smile"},
+      {"char": "lumi", "text": "となり合う結晶をスワイプして入れ替えてね。"},
+      {"char": "lumi", "text": "同じ色が3つ以上並ぶと消えるよ。"},
+      {"char": "lumi", "expr": "normal", "text": "4つ並べると「ライン」、L字やT字だと「ボム」、5つ並べると「レインボー」ができるの！"},
+      {"char": "lumi", "expr": "smile", "text": "特殊な結晶どうしを入れ替えると、もっとすごいことが起きるかも…？"}
+    ]
+  },
+  "after_1_1": {
+    "title": "最初の結晶",
+    "lines": [
+      {"bg": "workshop"},
+      {"show": "lumi", "pos": "center", "expr": "smile"},
+      {"char": "lumi", "text": "見て見て！ 炉がちょっとだけ光ったよ！"},
+      {"if": "helpful", "goto": "thanks"},
+      {"char": "lumi", "expr": "normal", "text": "結晶のこと、わかってきた？"},
+      {"goto": "next"},
+      {"label": "thanks"},
+      {"char": "lumi", "expr": "smile", "text": "手伝うって言ってくれて、ほんとに嬉しかったんだ。"},
+      {"label": "next"},
+      {"char": "lumi", "text": "次は赤と青の結晶を集めよう！"}
+    ]
+  },
+  "meet_sora": {
+    "title": "先輩技師",
+    "lines": [
+      {"bg": "town"},
+      {"show": "lumi", "pos": "left", "expr": "normal"},
+      {"char": "lumi", "text": "泉の様子を見に来たけど……"},
+      {"show": "sora", "pos": "right", "expr": "think"},
+      {"char": "sora", "text": "やっぱり来たか、ルミ。"},
+      {"char": "lumi", "expr": "surprised", "text": "ソラ先輩！"},
+      {"char": "sora", "expr": "normal", "text": "泉の縁に汚れ――ゼリー状の魔力だまりが溜まってる。上で結晶を消せば浄化できるはずだ。"},
+      {"char": "sora", "expr": "smile", "text": "君が新しい助手か。腕前、見せてもらうよ。"}
+    ]
+  },
+  "tut_jelly": {
+    "title": "チュートリアル：ゼリー",
+    "lines": [
+      {"show": "sora", "pos": "right", "expr": "normal"},
+      {"char": "sora", "text": "色のついたマスがゼリーだ。その上で結晶を消すと1枚はがれる。"},
+      {"char": "sora", "text": "全部はがせばクリア。ラインやボムで一気にいくといい。"}
+    ]
+  },
+  "tut_ingredient": {
+    "title": "チュートリアル：お宝",
+    "lines": [
+      {"show": "lumi", "pos": "left", "expr": "surprised"},
+      {"char": "lumi", "text": "あっ、星のかけらが落ちてる！"},
+      {"char": "lumi", "expr": "normal", "text": "お宝は消せないけど、下の結晶を消せば落ちていくよ。一番下まで落とせば回収！"}
+    ]
+  },
+  "kurou_appears": {
+    "title": "黒い影",
+    "lines": [
+      {"bg": "night"},
+      {"show": "lumi", "pos": "left", "expr": "normal"},
+      {"char": "lumi", "text": "ふう、今日はこのくらいかな……"},
+      {"effect": "shake"},
+      {"show": "kurou", "pos": "right", "expr": "smile"},
+      {"char": "kurou", "text": "おっと、ずいぶん楽しそうじゃねえか、見習いちゃん。"},
+      {"char": "lumi", "expr": "angry", "text": "だ、誰っ!?"},
+      {"char": "kurou", "text": "クロウ。泉の色を集めてるのはお前らだけじゃないってことさ。"},
+      {"char": "kurou", "expr": "angry", "text": "邪魔するなら……結晶にロックをかけてやる。"},
+      {"hide": "kurou"},
+      {"char": "lumi", "expr": "sad", "text": "行っちゃった……。なんだったの、あの人。"}
+    ]
+  },
+  "before_boss": {
+    "title": "泉へ",
+    "lines": [
+      {"bg": "fountain_dark"},
+      {"show": "lumi", "pos": "left", "expr": "normal"},
+      {"show": "sora", "pos": "right", "expr": "normal"},
+      {"char": "sora", "text": "結晶は十分集まった。あとは泉そのものを浄化するだけだ。"},
+      {"char": "lumi", "expr": "think", "text": "泉の底に、星のかけらがひとつ沈んでるみたい……"},
+      {"char": "sora", "expr": "smile", "text": "浄化と回収、同時にやれるか？"},
+      {"char": "lumi", "expr": "smile", "text": "わたしたちなら、できるよ！"}
+    ]
+  },
+  "ch1_end": {
+    "title": "第1章 エピローグ",
+    "lines": [
+      {"effect": "flash"},
+      {"bg": "fountain"},
+      {"text": "泉に光が戻り、街に色がよみがえっていく。"},
+      {"show": "lumi", "pos": "left", "expr": "smile"},
+      {"show": "sora", "pos": "right", "expr": "smile"},
+      {"char": "lumi", "text": "やったぁ！ きれい……！"},
+      {"char": "sora", "text": "まだ泉の力は半分ほどだ。でも、確かな一歩だよ。"},
+      {"show": "kurou", "pos": "center", "expr": "think"},
+      {"char": "kurou", "text": "……ふん。まあいい、本番はこれからだ。"},
+      {"hide": "kurou"},
+      {"char": "lumi", "expr": "normal", "text": "あの人、何を知ってるんだろう……。"},
+      {"text": "― 第1章 おわり ―"}
+    ]
+  }
+}
