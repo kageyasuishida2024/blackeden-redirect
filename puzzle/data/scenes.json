@@ -1,128 +1,151 @@
 {
   "prologue": {
-    "title": "プロローグ",
+    "title": "プロローグ 乞巧節の夜",
     "lines": [
-      {"bg": "fountain_dark"},
-      {"text": "港町ルクシアの中心には、かつて七色に輝く「光の泉」があった。"},
-      {"text": "けれどある朝、泉は濁り、街から色が消えはじめた――。"},
-      {"bg": "workshop"},
-      {"show": "lumi", "pos": "center", "expr": "surprised"},
-      {"char": "lumi", "text": "た、大変！ 工房の結晶炉まで止まっちゃってる！"},
-      {"char": "lumi", "expr": "think", "text": "泉を元に戻すには、色の結晶を集めて調合するしかない…よね。"},
-      {"char": "lumi", "expr": "normal", "text": "ねえ、そこのあなた！ 手伝ってくれない？"},
+      {"bg": "hinagu"},
+      {"text": "詠国の後宮の奥、雛宮。\n次代の妃となる五人の「雛女」が、ここで研鑽を積んでいる。"},
+      {"text": "黄家の雛女・黄玲琳。\n病弱ながら誰にでも優しく、「殿下の胡蝶」と慕われる少女。"},
+      {"text": "朱家の雛女・朱慧月。\n嫉妬深く、陰で「雛宮のどぶネズミ」と蔑まれる少女。"},
+      {"bg": "hinagu_night"},
+      {"show": "keigetsu", "pos": "right", "expr": "angry"},
+      {"char": "keigetsu", "text": "どうしてあの子ばかり……。いいわ、全部いただいてあげる。"},
+      {"effect": "flash"},
+      {"text": "乞巧節の夜。慧月の禁じられた道術が、ふたりの身体を入れ替えた。"},
+      {"hide": "all"},
+      {"bg": "borohut"},
+      {"text": "――翌朝。"},
+      {"show": "reirin_k", "pos": "center", "expr": "surprised"},
+      {"char": "reirin_k", "text": "……あら？ ここは……それに、この手……。"},
+      {"char": "reirin_k", "expr": "think", "text": "まあ。わたくし、慧月様のお姿になっておりますわね。"},
+      {"char": "reirin_k", "expr": "surprised", "text": "それに……咳が出ません。熱もない。息が、いくらでも吸えますわ！"},
       {
         "choice": [
-          {"text": "もちろん手伝う", "set": {"helpful": true}, "goto": "accept"},
-          {"text": "……結晶って何？", "goto": "ask"}
+          {"text": "嘆いている場合じゃない", "set": {"route": "calm"}, "goto": "calm"},
+          {"text": "……喜んでる？", "set": {"route": "joy"}, "goto": "joy"}
         ]
       },
-      {"label": "ask"},
-      {"char": "lumi", "expr": "smile", "text": "同じ色の結晶を3つ並べると、魔力がはじけて取り出せるの。"},
-      {"char": "lumi", "text": "やってみればすぐわかるよ。さ、行こう！"},
+      {"label": "calm"},
+      {"char": "reirin_k", "expr": "normal", "text": "ええ。嘆くより先に、できることをいたしましょう。"},
       {"goto": "end"},
-      {"label": "accept"},
-      {"char": "lumi", "expr": "smile", "text": "ありがとう！ やっぱり頼りになりそうだと思ったんだ！"},
+      {"label": "joy"},
+      {"char": "reirin_k", "expr": "smile", "text": "だって、走っても倒れない体ですもの！ 試さない手はありませんわ。"},
       {"label": "end"},
-      {"char": "lumi", "expr": "normal", "text": "わたしはルミ。見習いの錬金術師。よろしくね！"}
+      {"char": "reirin_k", "expr": "smile", "text": "まずはこのぼろ屋のお掃除から。ふふ、腕が鳴りますわね。"}
     ]
   },
   "tut_basic": {
-    "title": "チュートリアル：基本",
+    "title": "遊び方",
     "lines": [
-      {"show": "lumi", "pos": "left", "expr": "smile"},
-      {"char": "lumi", "text": "となり合う結晶をスワイプして入れ替えてね。"},
-      {"char": "lumi", "text": "同じ色が3つ以上並ぶと消えるよ。"},
-      {"char": "lumi", "expr": "normal", "text": "4つ並べると「ライン」、L字やT字だと「ボム」、5つ並べると「レインボー」ができるの！"},
-      {"char": "lumi", "expr": "smile", "text": "特殊な結晶どうしを入れ替えると、もっとすごいことが起きるかも…？"}
+      {"show": "reirin_k", "pos": "left", "expr": "smile"},
+      {"char": "reirin_k", "text": "となり合う玉を入れ替えて、同じ色を三つ以上そろえると消えますわ。"},
+      {"char": "reirin_k", "text": "四つそろえると一列を払う「帯」、L字やT字なら弾ける「爆竹」、五つなら同じ色をすべて消す「虹玉」ができますの。"},
+      {"char": "reirin_k", "expr": "normal", "text": "特別な玉どうしを入れ替えると……ふふ、試してごらんなさいませ。"}
     ]
   },
   "after_1_1": {
-    "title": "最初の結晶",
+    "title": "朱家の女官",
     "lines": [
-      {"bg": "workshop"},
-      {"show": "lumi", "pos": "center", "expr": "smile"},
-      {"char": "lumi", "text": "見て見て！ 炉がちょっとだけ光ったよ！"},
-      {"if": "helpful", "goto": "thanks"},
-      {"char": "lumi", "expr": "normal", "text": "結晶のこと、わかってきた？"},
-      {"goto": "next"},
-      {"label": "thanks"},
-      {"char": "lumi", "expr": "smile", "text": "手伝うって言ってくれて、ほんとに嬉しかったんだ。"},
-      {"label": "next"},
-      {"char": "lumi", "text": "次は赤と青の結晶を集めよう！"}
-    ]
-  },
-  "meet_sora": {
-    "title": "先輩技師",
-    "lines": [
-      {"bg": "town"},
-      {"show": "lumi", "pos": "left", "expr": "normal"},
-      {"char": "lumi", "text": "泉の様子を見に来たけど……"},
-      {"show": "sora", "pos": "right", "expr": "think"},
-      {"char": "sora", "text": "やっぱり来たか、ルミ。"},
-      {"char": "lumi", "expr": "surprised", "text": "ソラ先輩！"},
-      {"char": "sora", "expr": "normal", "text": "泉の縁に汚れ――ゼリー状の魔力だまりが溜まってる。上で結晶を消せば浄化できるはずだ。"},
-      {"char": "sora", "expr": "smile", "text": "君が新しい助手か。腕前、見せてもらうよ。"}
+      {"bg": "borohut"},
+      {"show": "reirin_k", "pos": "left", "expr": "smile"},
+      {"char": "reirin_k", "text": "見違えるほどきれいになりましたわ。"},
+      {"show": "riri", "pos": "right", "expr": "surprised"},
+      {"char": "riri", "text": "け、慧月様!? ご自分で床を磨いてらっしゃる……!?"},
+      {"char": "reirin_k", "expr": "normal", "text": "あら、あなたは……莉莉さん、でしたかしら。"},
+      {"char": "riri", "expr": "think", "text": "（いつもなら物を投げてくるのに……熱でもあるのかしら）"},
+      {"if": "route", "is": "joy", "goto": "joy"},
+      {"char": "reirin_k", "text": "手伝ってくださると、とても助かりますわ。"},
+      {"goto": "end"},
+      {"label": "joy"},
+      {"char": "reirin_k", "expr": "smile", "text": "次は裏庭を耕しますの。一緒にいかが？"},
+      {"label": "end"},
+      {"char": "riri", "expr": "sad", "text": "……は、はい……。"}
     ]
   },
   "tut_jelly": {
-    "title": "チュートリアル：ゼリー",
+    "title": "遊び方：汚れ",
     "lines": [
-      {"show": "sora", "pos": "right", "expr": "normal"},
-      {"char": "sora", "text": "色のついたマスがゼリーだ。その上で結晶を消すと1枚はがれる。"},
-      {"char": "sora", "text": "全部はがせばクリア。ラインやボムで一気にいくといい。"}
+      {"show": "riri", "pos": "right", "expr": "normal"},
+      {"char": "riri", "text": "色のついたマスは「汚れ」です。その上で玉を消すと、きれいになります。"},
+      {"char": "riri", "text": "二重の汚れは二回消さないと落ちません！"}
     ]
   },
-  "tut_ingredient": {
-    "title": "チュートリアル：お宝",
+  "meet_tousetsu": {
+    "title": "黄家の女官",
     "lines": [
-      {"show": "lumi", "pos": "left", "expr": "surprised"},
-      {"char": "lumi", "text": "あっ、星のかけらが落ちてる！"},
-      {"char": "lumi", "expr": "normal", "text": "お宝は消せないけど、下の結晶を消せば落ちていくよ。一番下まで落とせば回収！"}
+      {"bg": "pond"},
+      {"show": "tousetsu", "pos": "right", "expr": "angry"},
+      {"char": "tousetsu", "text": "朱慧月様。このようなところで何を。"},
+      {"show": "reirin_k", "pos": "left", "expr": "surprised"},
+      {"char": "reirin_k", "text": "冬雪……！"},
+      {"char": "tousetsu", "expr": "think", "text": "……わたくしの名を、そのように呼ばれる覚えはございませんが。"},
+      {"char": "reirin_k", "expr": "sad", "text": "（いけない。今のわたくしは慧月様なのでした）"},
+      {"char": "tousetsu", "expr": "normal", "text": "玲琳様のお庭を荒らすおつもりなら、容赦はいたしません。"},
+      {"char": "reirin_k", "expr": "smile", "text": "荒らすだなんて。池の泥さらいをお手伝いしたいだけですわ。"}
     ]
   },
-  "kurou_appears": {
-    "title": "黒い影",
+  "shinu_appears": {
+    "title": "鷲官長",
     "lines": [
-      {"bg": "night"},
-      {"show": "lumi", "pos": "left", "expr": "normal"},
-      {"char": "lumi", "text": "ふう、今日はこのくらいかな……"},
-      {"effect": "shake"},
-      {"show": "kurou", "pos": "right", "expr": "smile"},
-      {"char": "kurou", "text": "おっと、ずいぶん楽しそうじゃねえか、見習いちゃん。"},
-      {"char": "lumi", "expr": "angry", "text": "だ、誰っ!?"},
-      {"char": "kurou", "text": "クロウ。泉の色を集めてるのはお前らだけじゃないってことさ。"},
-      {"char": "kurou", "expr": "angry", "text": "邪魔するなら……結晶にロックをかけてやる。"},
-      {"hide": "kurou"},
-      {"char": "lumi", "expr": "sad", "text": "行っちゃった……。なんだったの、あの人。"}
+      {"bg": "hinagu"},
+      {"show": "shinu", "pos": "right", "expr": "normal"},
+      {"char": "shinu", "text": "朱慧月。黄玲琳に危害を加えた疑いで、お前の身柄は鷲官の預かりとなっている。"},
+      {"show": "reirin_k", "pos": "left", "expr": "normal"},
+      {"char": "reirin_k", "text": "承知しておりますわ、鷲官長様。"},
+      {"char": "shinu", "expr": "think", "text": "……ずいぶん落ち着いているな。泣き喚くと聞いていたが。"},
+      {"char": "reirin_k", "expr": "smile", "text": "泣くより、落とし物を探すほうが先ですもの。どなたかの簪が、雨どいに。"},
+      {"char": "shinu", "expr": "think", "text": "（……妙な女だ）"}
+    ]
+  },
+  "keigetsu_taunts": {
+    "title": "胡蝶の姿をしたネズミ",
+    "lines": [
+      {"bg": "hinagu"},
+      {"show": "keigetsu_r", "pos": "right", "expr": "smile"},
+      {"char": "keigetsu_r", "text": "ごきげんよう、どぶネズミさん。その体の居心地はいかが？"},
+      {"show": "reirin_k", "pos": "left", "expr": "smile"},
+      {"char": "reirin_k", "text": "とても快適ですわ、慧月様！ 朝から晩まで動いても、ちっとも疲れませんの。"},
+      {"char": "keigetsu_r", "expr": "surprised", "text": "は……？"},
+      {"char": "reirin_k", "expr": "normal", "text": "それより、わたくしの体は熱を出しやすいので、どうか温かくしてお休みくださいね。"},
+      {"char": "keigetsu_r", "expr": "angry", "text": "~~っ！ なによそれ！ もういいわ、呪符で閉じ込めてあげる！"}
+    ]
+  },
+  "before_tea": {
+    "title": "雛女の茶会",
+    "lines": [
+      {"bg": "hall"},
+      {"show": "riri", "pos": "left", "expr": "sad"},
+      {"char": "riri", "text": "慧月様、雛女様がたの茶会にお呼びが……絶対に嫌がらせです……。"},
+      {"show": "reirin_k", "pos": "right", "expr": "smile"},
+      {"char": "reirin_k", "text": "まあ、お茶会！ 茶器を磨くお手伝いもできるかしら。"},
+      {"char": "riri", "expr": "surprised", "text": "そっちですか!?"}
     ]
   },
   "before_boss": {
-    "title": "泉へ",
+    "title": "皇太子",
     "lines": [
-      {"bg": "fountain_dark"},
-      {"show": "lumi", "pos": "left", "expr": "normal"},
-      {"show": "sora", "pos": "right", "expr": "normal"},
-      {"char": "sora", "text": "結晶は十分集まった。あとは泉そのものを浄化するだけだ。"},
-      {"char": "lumi", "expr": "think", "text": "泉の底に、星のかけらがひとつ沈んでるみたい……"},
-      {"char": "sora", "expr": "smile", "text": "浄化と回収、同時にやれるか？"},
-      {"char": "lumi", "expr": "smile", "text": "わたしたちなら、できるよ！"}
+      {"bg": "hall"},
+      {"show": "gyoumei", "pos": "right", "expr": "angry"},
+      {"char": "gyoumei", "text": "朱慧月。玲琳に何をした。"},
+      {"show": "reirin_k", "pos": "left", "expr": "normal"},
+      {"char": "reirin_k", "text": "殿下……。"},
+      {"char": "gyoumei", "expr": "think", "text": "……その目。どこかで――。"},
+      {"char": "reirin_k", "expr": "smile", "text": "（気づいてくださらなくても構いません。わたくしは、わたくしのやり方で）"},
+      {"char": "reirin_k", "text": "殿下。わたくしの働きを、どうかご覧くださいませ。"}
     ]
   },
   "ch1_end": {
-    "title": "第1章 エピローグ",
+    "title": "第一章 終幕",
     "lines": [
-      {"effect": "flash"},
-      {"bg": "fountain"},
-      {"text": "泉に光が戻り、街に色がよみがえっていく。"},
-      {"show": "lumi", "pos": "left", "expr": "smile"},
-      {"show": "sora", "pos": "right", "expr": "smile"},
-      {"char": "lumi", "text": "やったぁ！ きれい……！"},
-      {"char": "sora", "text": "まだ泉の力は半分ほどだ。でも、確かな一歩だよ。"},
-      {"show": "kurou", "pos": "center", "expr": "think"},
-      {"char": "kurou", "text": "……ふん。まあいい、本番はこれからだ。"},
-      {"hide": "kurou"},
-      {"char": "lumi", "expr": "normal", "text": "あの人、何を知ってるんだろう……。"},
-      {"text": "― 第1章 おわり ―"}
+      {"bg": "hinagu_night"},
+      {"show": "gyoumei", "pos": "right", "expr": "think"},
+      {"char": "gyoumei", "text": "……見事だった。どぶネズミと呼ばれる者の働きとは思えぬほどに。"},
+      {"show": "reirin_k", "pos": "left", "expr": "smile"},
+      {"char": "reirin_k", "text": "もったいないお言葉ですわ。"},
+      {"hide": "gyoumei"},
+      {"show": "keigetsu_r", "pos": "right", "expr": "sad"},
+      {"char": "keigetsu_r", "text": "（どうして……あの子は、どんな体でも愛されるの……）"},
+      {"text": "胡蝶とネズミのとりかえ伝は、まだ始まったばかり。"},
+      {"text": "― 第一章 おわり ―\n（提案用デモはここまでです）"}
     ]
   }
 }

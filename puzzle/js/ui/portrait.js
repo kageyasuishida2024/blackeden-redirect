@@ -35,10 +35,11 @@ function placeholderSvg(ch, expr) {
     <path d="M24 300C24 236 60 212 100 212C140 212 176 236 176 300Z" fill="${cloth}"/>
     <path d="M76 214L100 250L124 214Z" fill="#fff" opacity=".85"/>
     <rect x="88" y="182" width="24" height="34" rx="10" fill="${skin}"/>
-    <path d="M40 150C30 88 64 58 100 58C136 58 170 88 160 150C166 190 150 220 140 226C150 180 144 150 140 140L60 140C56 150 50 180 60 226C50 220 34 190 40 150Z" fill="${hair}"/>
+    ${ch.hairStyle === 'short' ? '' : `<path d="M40 150C30 88 64 58 100 58C136 58 170 88 160 150C166 190 150 220 140 226C150 180 144 150 140 140L60 140C56 150 50 180 60 226C50 220 34 190 40 150Z" fill="${hair}"/>`}
     <ellipse cx="100" cy="134" rx="50" ry="56" fill="${skin}"/>
     <path d="M48 128C46 84 74 64 100 64C130 64 156 84 152 128C140 104 124 92 112 90C108 100 96 106 82 104C70 110 56 118 48 128Z" fill="${hair}"/>
     <path d="M70 80Q90 70 108 76" stroke="#fff" stroke-width="5" opacity=".35" fill="none" stroke-linecap="round"/>
+    ${ch.hairStyle === 'short' ? '' : `<circle cx="146" cy="88" r="9" fill="${cloth}" stroke="#fff" stroke-width="2"/><path d="M146 97L150 120" stroke="${cloth}" stroke-width="3"/>`}
     ${EYES[e]}${blush}${MOUTH[e]}
   </svg>`;
 }
@@ -50,11 +51,48 @@ export function portrait(ch, expr = 'normal') {
   return el;
 }
 
+// 読み込みに失敗した画像パスは覚えておき、二度目以降はすぐ仮絵にする
+const missing = new Set();
+
+/** 表情ごとの画像候補（優先順） */
+function candidates(ch, expr) {
+  const list = [];
+  if (ch.expressions?.[expr]) list.push(ch.expressions[expr]);
+  if (ch.art) list.push(`${ch.art}_${expr}.png`);
+  if (ch.expressions?.normal) list.push(ch.expressions.normal);
+  if (ch.art) list.push(`${ch.art}_normal.png`);
+  if (ch.image) list.push(ch.image);
+  return [...new Set(list)].filter((p) => !missing.has(p));
+}
+
 export function setPortrait(el, ch, expr = 'normal') {
   if (!ch) return;
-  const src = ch.expressions?.[expr] || ch.expressions?.normal || ch.image;
-  if (el._key === `${expr}|${src}`) return;
-  el._key = `${expr}|${src}`;
-  if (src) el.innerHTML = `<img src="${src}" alt="${ch.name}" draggable="false">`;
-  else el.innerHTML = placeholderSvg(ch, expr);
+  const key = `${ch.id}|${expr}`;
+  if (el._key === key) return;
+  el._key = key;
+  const list = candidates(ch, expr);
+  const showPlaceholder = () => {
+    if (el._key !== key) return;
+    el.innerHTML = placeholderSvg(ch, expr) + '<span class="tmp-badge">仮絵</span>';
+    el.classList.add('placeholder');
+  };
+  const tryNext = (i) => {
+    if (el._key !== key) return;
+    if (i >= list.length) return showPlaceholder();
+    const img = new Image();
+    img.alt = ch.name;
+    img.draggable = false;
+    img.onload = () => {
+      if (el._key !== key) return;
+      el.classList.remove('placeholder');
+      el.replaceChildren(img);
+    };
+    img.onerror = () => { missing.add(list[i]); tryNext(i + 1); };
+    img.src = list[i];
+  };
+  if (!list.length) showPlaceholder();
+  else {
+    if (!el.firstChild) showPlaceholder(); // 読み込み中は仮絵
+    tryNext(0);
+  }
 }

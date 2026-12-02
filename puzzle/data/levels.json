@@ -2,42 +2,47 @@
   "levels": [
     {
       "id": "1-1",
-      "name": "はじめての調合",
+      "name": "ぼろ屋の大掃除",
       "moves": 20,
       "colors": 5,
       "stars": [3000, 9000, 16000],
       "goals": [{"type": "score"}],
-      "partner": "lumi",
-      "intro": "まずは目標スコアをめざそう！",
+      "partner": "reirin_k",
+      "intro": "まずはお掃除。目標の点数をめざしましょう。",
       "events": [
         {"on": "start", "scene": "tut_basic"},
         {
           "on": "score",
-          "value": 2000,
-          "say": {"char": "lumi", "expr": "smile", "text": "目標スコア達成！ このまま★3をめざそう！"}
+          "value": 3000,
+          "say": {"char": "reirin_k", "expr": "smile", "text": "目標達成ですわ。もっと磨いてしまいましょう！"}
         }
       ]
     },
     {
       "id": "1-2",
-      "name": "赤と青の結晶",
+      "name": "裏庭を耕す",
       "moves": 20,
       "colors": 5,
       "stars": [3000, 10000, 18000],
       "goals": [{"type": "collect", "color": 0, "count": 20}, {"type": "collect", "color": 4, "count": 20}],
-      "partner": "lumi",
-      "intro": "ハートとスクエアを集めてね。",
-      "events": [{"on": "start", "say": {"char": "lumi", "expr": "normal", "text": "4つ並べるとライン結晶ができるよ。使うと一列まとめて消せるの！"}}]
+      "partner": "riri",
+      "intro": "紅玉と青玉を集めて、畑の肥やしにするそうです……。",
+      "events": [
+        {
+          "on": "start",
+          "say": {"char": "riri", "expr": "surprised", "text": "慧月様が鍬を……!? 四つそろえると「帯」ができるみたいです！"}
+        }
+      ]
     },
     {
       "id": "1-3",
-      "name": "泉の汚れ",
+      "name": "池の泥さらい",
       "moves": 30,
       "colors": 5,
       "stars": [10000, 30000, 50000],
       "goals": [{"type": "jelly"}],
-      "partner": "sora",
-      "intro": "ゼリーの上でピースを消すと浄化できる。",
+      "partner": "tousetsu",
+      "intro": "汚れの上で玉を消して、池をきれいに。",
       "jelly": [
         ".........",
         ".111.111.",
@@ -53,13 +58,13 @@
     },
     {
       "id": "1-4",
-      "name": "凍てついた工房",
+      "name": "凍える夜の井戸",
       "moves": 25,
       "colors": 5,
       "stars": [3000, 10000, 18000],
       "goals": [{"type": "frost"}],
-      "partner": "sora",
-      "intro": "霜はとなりでピースを消すと削れる。",
+      "partner": "riri",
+      "intro": "氷はとなりで玉を消すと割れます。",
       "layout": [
         ".........",
         ".........",
@@ -71,18 +76,18 @@
         ".........",
         "........."
       ],
-      "events": [{"on": "start", "say": {"char": "sora", "expr": "think", "text": "霜のとなりでマッチすると1層ずつ削れる。厚い霜は2回だ。"}}]
+      "events": [{"on": "start", "say": {"char": "riri", "expr": "sad", "text": "井戸が凍っちゃってます……となりで消すと割れるみたいです"}}]
     },
     {
       "id": "1-5",
-      "name": "落とし物の星",
+      "name": "雨どいの簪",
       "moves": 32,
       "colors": 5,
       "stars": [20000, 30000, 40000],
       "goals": [{"type": "ingredient", "count": 2}],
       "ingredients": {"maxOnBoard": 2, "spawnEvery": 2},
-      "partner": "lumi",
-      "intro": "お宝を一番下まで落とそう。",
+      "partner": "shinu",
+      "intro": "簪（かんざし）を一番下まで落としましょう。",
       "layout": [
         "#...I...#",
         ".........",
@@ -94,17 +99,17 @@
         ".........",
         "#.......#"
       ],
-      "events": [{"on": "start", "scene": "tut_ingredient"}]
+      "events": [{"on": "start", "say": {"char": "shinu", "expr": "normal", "text": "簪は消えん。下の玉を消して落とせ。"}}]
     },
     {
       "id": "1-6",
-      "name": "クロウの仕掛け",
+      "name": "呪符の封印",
       "moves": 28,
       "colors": 5,
       "stars": [4000, 14000, 24000],
       "goals": [{"type": "lock"}, {"type": "collect", "color": 2, "count": 15}],
-      "partner": "lumi",
-      "intro": "ロックされたピースは動かせない。マッチで解除！",
+      "partner": "reirin_k",
+      "intro": "呪符で封じられた玉は動かせません。そろえて解きましょう。",
       "layout": [
         ".........",
         ".L.....L.",
@@ -117,26 +122,23 @@
         "........."
       ],
       "events": [
-        {
-          "on": "start",
-          "say": {"char": "kurou", "expr": "smile", "text": "ククッ、そのロック、外せるものなら外してみな。"}
-        },
+        {"on": "start", "say": {"char": "keigetsu_r", "expr": "smile", "text": "ふふ、その呪符、解けるものなら解いてごらんなさい。"}},
         {
           "on": "moves",
           "value": 10,
-          "say": {"char": "kurou", "expr": "surprised", "text": "なっ…意外とやるじゃねえか。"}
+          "say": {"char": "keigetsu_r", "expr": "surprised", "text": "うそ、どうして解けるのよ……！"}
         }
       ]
     },
     {
       "id": "1-7",
-      "name": "星形の水盤",
+      "name": "茶会の茶器磨き",
       "moves": 30,
       "colors": 5,
       "stars": [15000, 50000, 70000],
       "goals": [{"type": "jelly"}],
-      "partner": "sora",
-      "intro": "二重ゼリーは2回消す必要がある。",
+      "partner": "riri",
+      "intro": "二重の汚れは二回消して落とします。",
       "layout": [
         "##.....##",
         "#.......#",
@@ -162,14 +164,14 @@
     },
     {
       "id": "1-8",
-      "name": "光の泉",
+      "name": "殿下の御前",
       "moves": 35,
       "colors": 5,
       "stars": [20000, 45000, 60000],
       "goals": [{"type": "jelly"}, {"type": "ingredient", "count": 1}],
       "ingredients": {"maxOnBoard": 1, "spawnEvery": 2},
-      "partner": "lumi",
-      "intro": "最後の仕上げ！ 泉の浄化とお宝回収を同時に。",
+      "partner": "reirin_k",
+      "intro": "汚れを落とし、簪をお届けしましょう。",
       "layout": [
         "....I....",
         ".........",
@@ -192,7 +194,7 @@
         ".1.....1.",
         ".1111111."
       ],
-      "events": [{"on": "moves", "value": 5, "say": {"char": "lumi", "expr": "sad", "text": "あと5手…！ お願い、届いて！"}}]
+      "events": [{"on": "moves", "value": 5, "say": {"char": "gyoumei", "expr": "think", "text": "……あと五手。どう出る、朱慧月。"}}]
     }
   ]
 }

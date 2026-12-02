@@ -3,6 +3,7 @@ import { DB } from './data/db.js';
 import { Save } from './data/save.js';
 import { Sfx } from './ui/audio.js';
 import { DialoguePlayer } from './ui/dialogue.js';
+import { Voice } from './ui/voice.js';
 import { injectDefs, goalIconSvg, goalLabel } from './ui/pieces.js';
 import { portrait } from './ui/portrait.js';
 import { openModal } from './ui/modal.js';
@@ -28,6 +29,7 @@ export class App {
     }
     this.save = new Save().load();
     this.sfx = new Sfx(this.save.settings);
+    this.voice = new Voice(this);
     this.dialogue = new DialoguePlayer(this);
     injectDefs();
     document.addEventListener('pointerdown', () => this.sfx.unlock());
@@ -48,6 +50,7 @@ export class App {
   }
 
   setScreen(screen) {
+    this.voice?.stop();
     this.screen?.destroy?.();
     this.root.replaceChildren(screen.el);
     this.screen = screen;

@@ -42,7 +42,7 @@ export class MapScreen {
     this.el = h('div.screen.map-screen',
       h('header.topbar', {},
         h('button.icon-btn', { onClick: () => app.showTitle(), 'aria-label': 'タイトルへ' }, '‹'),
-        h('div.topbar-title', {}, 'マップ'),
+        h('div.topbar-title', {}, '雛宮めぐり'),
         h('div.topbar-stars', {}, `★ ${save.totalStars()}`),
         h('button.icon-btn', { onClick: () => openSettings(app), 'aria-label': '設定' }, '⚙')),
       h('div.map-scroll', {}, chapters, app.debug ? h('p.small.center', {}, 'デバッグ：全ノード解放中') : null),

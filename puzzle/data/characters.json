@@ -1,66 +1,261 @@
 {
-  "lumi": {
-    "name": "ルミ",
-    "title": "見習い錬金術師",
-    "color": "#ff8fb7",
-    "sub": "#7a4cff",
-    "skin": "#ffe6d8",
-    "expressions": {
-      "normal": "",
-      "smile": "",
-      "sad": "",
-      "angry": "",
-      "surprised": "",
-      "think": ""
+  "reirin": {
+    "name": "黄 玲琳",
+    "short": "玲琳",
+    "title": "黄家の雛女／殿下の胡蝶",
+    "art": "assets/characters/reirin",
+    "color": "#3a2a22",
+    "sub": "#e8b830",
+    "skin": "#fbe9dc",
+    "ttsPitch": 1.25,
+    "reactions": {
+      "start": [
+        "まあ、なんて楽しそうなお仕事でしょう。",
+        "体が動くって素敵ですわね。"
+      ],
+      "good": [
+        "ふふ、順調ですわ。",
+        "まあ、きれいに片づきました。"
+      ],
+      "great": [
+        "なんて爽快なのでしょう！",
+        "息も切れませんわ！"
+      ],
+      "amazing": [
+        "この体、どこまでも動けますわ……！",
+        "まあまあまあ！"
+      ],
+      "special": [
+        "よい道具ができましたね。",
+        "これは役に立ちそうですわ。"
+      ],
+      "combo": [
+        "合わせ技ですわね！",
+        "えいっ！"
+      ],
+      "low": [
+        "あと少し、粘りましょう。",
+        "根気、根気ですわ。"
+      ],
+      "win": [
+        "今日もよく働きましたわ。"
+      ],
+      "lose": [
+        "まあ……でも、明日もありますもの。"
+      ]
+    }
+  },
+  "keigetsu": {
+    "name": "朱 慧月",
+    "short": "慧月",
+    "title": "朱家の雛女／雛宮のどぶネズミ",
+    "art": "assets/characters/keigetsu",
+    "color": "#2a1a1a",
+    "sub": "#c8323c",
+    "skin": "#f6e2d6",
+    "ttsPitch": 1.05,
+    "reactions": {
+      "start": [
+        "ふん、せいぜいあがきなさい。"
+      ],
+      "good": [
+        "……まぐれよ。"
+      ],
+      "great": [
+        "な、なによそれ。"
+      ],
+      "amazing": [
+        "うそでしょう!?"
+      ],
+      "special": [
+        "小賢しいわね。"
+      ],
+      "combo": [
+        "ちょっと！"
+      ],
+      "low": [
+        "ほら、もう後がないわよ。"
+      ],
+      "win": [
+        "……今回だけよ。"
+      ],
+      "lose": [
+        "見なさい、わたくしの言った通りよ。"
+      ]
+    }
+  },
+  "reirin_k": {
+    "name": "玲琳",
+    "short": "玲琳",
+    "title": "慧月の姿になった玲琳",
+    "portraitOf": "keigetsu",
+    "ttsPitch": 1.25,
+    "reactionsOf": "reirin"
+  },
+  "keigetsu_r": {
+    "name": "慧月",
+    "short": "慧月",
+    "title": "玲琳の姿になった慧月",
+    "portraitOf": "reirin",
+    "ttsPitch": 1.05,
+    "reactionsOf": "keigetsu"
+  },
+  "gyoumei": {
+    "name": "詠 尭明",
+    "short": "尭明",
+    "title": "皇太子",
+    "art": "assets/characters/gyoumei",
+    "color": "#1c1a24",
+    "sub": "#2e3f8f",
+    "skin": "#f3dfd2",
+    "ttsPitch": 0.8,
+    "reactions": {
+      "start": [
+        "見せてもらおうか。"
+      ],
+      "good": [
+        "悪くない。"
+      ],
+      "great": [
+        "ほう……。"
+      ],
+      "amazing": [
+        "……驚いたな。"
+      ],
+      "special": [
+        "面白い手を使う。"
+      ],
+      "combo": [
+        "見事だ。"
+      ],
+      "low": [
+        "焦るな。"
+      ],
+      "win": [
+        "よくやった。"
+      ],
+      "lose": [
+        "次がある。"
+      ]
     },
+    "hairStyle": "short"
+  },
+  "shinu": {
+    "name": "辰宇",
+    "short": "辰宇",
+    "title": "鷲官長",
+    "art": "assets/characters/shinu",
+    "color": "#2b2b30",
+    "sub": "#3d4a3a",
+    "skin": "#f0dccd",
+    "ttsPitch": 0.75,
     "reactions": {
-      "start": ["がんばろうね！", "準備OK！"],
-      "good": ["いい感じ！", "その調子！"],
-      "great": ["すごい連鎖！", "わぁ、きれい…！"],
-      "amazing": ["天才なの!?", "信じられない連鎖！"],
-      "special": ["結晶ができた！", "それ、使ってみて！"],
-      "combo": ["組み合わせ技だ！", "ドカーンといこう！"],
-      "low": ["あと少し…！", "慎重にね！"],
-      "win": ["やったね！"],
-      "lose": ["うぅ…もう一回！"]
+      "start": [
+        "……妙な真似はするな。"
+      ],
+      "good": [
+        "…………。"
+      ],
+      "great": [
+        "手際はいいな。"
+      ],
+      "amazing": [
+        "何者だ、お前は。"
+      ],
+      "special": [
+        "ほう。"
+      ],
+      "combo": [
+        "……っ。"
+      ],
+      "low": [
+        "時間がないぞ。"
+      ],
+      "win": [
+        "……認めよう。"
+      ],
+      "lose": [
+        "そこまでだ。"
+      ]
+    },
+    "hairStyle": "short"
+  },
+  "riri": {
+    "name": "莉莉",
+    "short": "莉莉",
+    "title": "朱家の女官",
+    "art": "assets/characters/riri",
+    "color": "#4a2a1c",
+    "sub": "#d0705a",
+    "skin": "#fbe6d8",
+    "ttsPitch": 1.35,
+    "reactions": {
+      "start": [
+        "ほ、本当にやるんですか？"
+      ],
+      "good": [
+        "慧月様、すごい……！"
+      ],
+      "great": [
+        "えっ、えっ、どうなってるの!?"
+      ],
+      "amazing": [
+        "こんなの見たことない……！"
+      ],
+      "special": [
+        "なんか光ってます！"
+      ],
+      "combo": [
+        "わわっ！"
+      ],
+      "low": [
+        "あと少しですよ！"
+      ],
+      "win": [
+        "やりましたね！"
+      ],
+      "lose": [
+        "うう、もう一回……！"
+      ]
     }
   },
-  "sora": {
-    "name": "ソラ",
-    "title": "工房の先輩技師",
-    "color": "#5aa9ff",
-    "sub": "#24406b",
-    "skin": "#ffe9dc",
-    "expressions": {},
+  "tousetsu": {
+    "name": "冬雪",
+    "short": "冬雪",
+    "title": "黄家の女官",
+    "art": "assets/characters/tousetsu",
+    "color": "#262630",
+    "sub": "#8a8fa8",
+    "skin": "#f6e5da",
+    "ttsPitch": 0.95,
     "reactions": {
-      "start": ["落ち着いていこう。"],
-      "good": ["悪くない。"],
-      "great": ["見事だ。"],
-      "amazing": ["…驚いたな。"],
-      "special": ["いい結晶だ。"],
-      "combo": ["その組み合わせは効く。"],
-      "low": ["手数に気をつけろ。"],
-      "win": ["よくやった。"],
-      "lose": ["次は読み切れるさ。"]
-    }
-  },
-  "kurou": {
-    "name": "クロウ",
-    "title": "いたずら好きの魔導士",
-    "color": "#3b2f4f",
-    "sub": "#b04cff",
-    "skin": "#f3dccf",
-    "expressions": {},
-    "reactions": {
-      "start": ["さあ、楽しませてくれよ。"],
-      "good": ["ふん、まぐれだろ。"],
-      "great": ["チッ…やるな。"],
-      "amazing": ["ば、バカな…！"],
-      "special": ["そんなもの作りやがって。"],
-      "combo": ["うおっ!?"],
-      "low": ["ククッ、手数が尽きるぜ？"],
-      "win": ["今回は譲ってやる。"],
-      "lose": ["ほら見ろ、オレの勝ちだ。"]
+      "start": [
+        "お手並み拝見いたします。"
+      ],
+      "good": [
+        "結構です。"
+      ],
+      "great": [
+        "……見事です。"
+      ],
+      "amazing": [
+        "…………。"
+      ],
+      "special": [
+        "お使いください。"
+      ],
+      "combo": [
+        "お見事。"
+      ],
+      "low": [
+        "お急ぎを。"
+      ],
+      "win": [
+        "お疲れさまでございました。"
+      ],
+      "lose": [
+        "…………。"
+      ]
     }
   }
 }

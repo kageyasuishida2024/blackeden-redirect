@@ -3,12 +3,12 @@
 import { SP, isStripe } from '../core/constants.js';
 
 export const PALETTE = [
-  { name: 'ハート', light: '#ffc2cf', base: '#ff4d6d', dark: '#a3112f' },
-  { name: 'ドロップ', light: '#ffe0b0', base: '#ff9a1f', dark: '#b35400' },
-  { name: 'スター', light: '#fff6b8', base: '#ffd21f', dark: '#b08400' },
-  { name: 'リーフ', light: '#c4f7d6', base: '#2fc26b', dark: '#0f6e3a' },
-  { name: 'スクエア', light: '#c4dcff', base: '#3a86ff', dark: '#163f9e' },
-  { name: 'ヘキサ', light: '#ead1ff', base: '#a55cff', dark: '#5a1aa8' },
+  { name: '紅玉', light: '#ffc2cf', base: '#ff4d6d', dark: '#a3112f' },
+  { name: '琥珀', light: '#ffe0b0', base: '#ff9a1f', dark: '#b35400' },
+  { name: '金星', light: '#fff6b8', base: '#ffd21f', dark: '#b08400' },
+  { name: '翡翠', light: '#c4f7d6', base: '#2fc26b', dark: '#0f6e3a' },
+  { name: '青玉', light: '#c4dcff', base: '#3a86ff', dark: '#163f9e' },
+  { name: '紫玉', light: '#ead1ff', base: '#a55cff', dark: '#5a1aa8' },
 ];
 
 function star(cx, cy, ro, ri, n = 5) {
@@ -106,11 +106,11 @@ export function goalIconSvg(goal) {
 
 export function goalLabel(goal) {
   switch (goal.type) {
-    case 'collect': return `${PALETTE[goal.color]?.name ?? '結晶'}を集める`;
-    case 'ingredient': return 'お宝を下まで落とす';
-    case 'jelly': return 'ゼリーを全部消す';
-    case 'frost': return '霜を壊す';
-    case 'lock': return 'ロックを外す';
+    case 'collect': return `${PALETTE[goal.color]?.name ?? '玉'}を集める`;
+    case 'ingredient': return '簪を下まで落とす';
+    case 'jelly': return '汚れを全部落とす';
+    case 'frost': return '氷を割る';
+    case 'lock': return '呪符の封印を解く';
     default: return '目標スコアに到達';
   }
 }

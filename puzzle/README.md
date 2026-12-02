@@ -1,8 +1,44 @@
-# ジュエル・アルケミー（仮）— 5マッチパズル × 会話シーン プロトタイプ
+# 【提案用デモ】ふつつかな悪女ではございますが 〜雛宮とりかえパズル〜（仮）
 
-ビルド不要の素の HTML/CSS/JavaScript（ES Modules）で作った、マッチ3系パズルの土台です。
-キャラクター・会話・レベルはすべて `data/*.json` で管理しているので、コードを触らずに
-ストーリーやステージを増やしていけます。
+> **このデモの立ち位置**
+> 本アプリは、株式会社一迅社様へ『ふつつかな悪女ではございますが ～雛宮蝶鼠とりかえ伝～』の
+> 公式アプリ化をご提案するために制作した **提案用デモ（非公式）** です。
+> 権利者様の許諾を得て制作・公開しているものではありません。
+> 一般公開・配布・販売は行いません（`noindex` 指定済み。公開サーバーには置かないでください）。
+>
+> - 作品名・キャラクター名・設定は、提案内容を説明するためにのみ使用しています
+> - 台詞・シナリオは提案用に書き下ろした試作で、原作の文章ではありません
+> - キャラクターの絵・ボイスは **仮（仮絵・仮読み上げ）** です。ご許諾いただいた素材を置けば差し替わります
+> - アプリ内でも、起動時の確認画面・全画面上部の帯・タイトル画面で同じ内容を表示しています
+
+## ゲーム概要
+
+身体を入れ替えられ「雛宮のどぶネズミ」朱慧月の姿になった黄玲琳が、
+丈夫な体を手に入れたことを喜びながら、掃除・畑仕事・泥さらいと雛宮じゅうを駆けめぐる――
+という原作の魅力を、マッチ3パズル × ボイス付き会話シーンで体験するゲームです。
+
+- 第一章（プロローグ＋8ステージ＋会話8本）を収録
+- 登場人物：黄玲琳／朱慧月／詠尭明／辰宇／莉莉／冬雪
+- 入れ替わりの表現：中身と見た目が別のキャラ（`reirin_k`＝慧月の姿の玲琳、`keigetsu_r`＝玲琳の姿の慧月）
+- パズル中も画面下のキャラがボイス付きで反応
+
+## 絵とボイスの差し替え
+
+**このリポジトリに、許諾のない画像・音声は含めていません。** 素材は権利者様からご提供・ご許諾いただいたものだけを使ってください
+（アニメの絵は製作委員会、原作・コミカライズの絵はそれぞれの権利者様の確認が必要になる場合があります）。
+
+`node tools/assets.js` を実行すると、必要なファイル名の一覧と収録台本が出力されます。
+
+- `docs/素材リスト.md` … 立ち絵・背景・ボイスのファイル名と、配置済みかどうか
+- `docs/ボイス台本.csv` … ボイスID・キャラ・台詞・使われる場面（Excel で開けます）
+
+| 種類 | 置き場所とファイル名 | 無いとき |
+| --- | --- | --- |
+| 立ち絵 | `assets/characters/<キャラ>_<表情>.png`（例 `reirin_smile.png`） | 「仮絵」札つきの仮の立ち絵 |
+| 背景 | `assets/bg/<ID>.jpg`（`backgrounds.json` の `image`） | 色のグラデーション |
+| ボイス | `assets/voice/<ボイスID>.mp3`（例 `prologue_013.mp3`） | 無音（設定で「仮ボイス」をONにすると読み上げで代用） |
+
+表情は `normal` `smile` `sad` `angry` `surprised` `think` の6種。
 
 ## 起動
 
@@ -14,7 +50,7 @@ python3 -m http.server 8000
 # → http://localhost:8000/
 ```
 
-GitHub Pages に置けば `https://<ドメイン>/puzzle/` でそのまま動きます。
+**提案用デモのため、GitHub Pages など誰でも見られる場所には置かないでください。** 商談では手元のPCでローカルサーバーを立てて見せる想定です。
 
 ### 制作用 URL パラメータ
 
@@ -97,7 +133,7 @@ puzzle/
   "colors": 5,                 // 色数（3〜6）。少ないほど簡単
   "stars": [10000, 30000, 50000],
   "goals": [{ "type": "jelly" }],
-  "partner": "sora",           // 画面下に出るキャラ
+  "partner": "tousetsu",           // 画面下に出るキャラ
   "intro": "開始前のひとこと",
   "seed": 123,                 // 任意：固定すると毎回同じ盤面
   "layout": [ "#...I...#", ... ],   // 盤面（下表）。省略で 9x9 全ランダム
@@ -126,7 +162,7 @@ layout の文字：
 "events": [
   { "on": "start", "scene": "tut_jelly" },                       // 開始時に会話シーン（初回のみ）
   { "on": "start", "scene": "boss_talk", "always": true },        // 毎回再生
-  { "on": "moves", "value": 5, "say": { "char": "lumi", "expr": "sad", "text": "あと5手…！" } },
+  { "on": "moves", "value": 5, "say": { "char": "reirin", "expr": "sad", "text": "あと5手…！" } },
   { "on": "score", "value": 20000, "say": { ... } },              // スコア到達時
   { "on": "turn",  "value": 3, "scene": "..." },                  // 3手目の後
   { "on": "win",   "say": { ... } },                              // クリア直後
@@ -139,7 +175,7 @@ layout の文字：
 ### story.json
 
 ```jsonc
-{ "chapters": [ { "id": "ch1", "title": "第1章", "bg": "town", "nodes": [
+{ "chapters": [ { "id": "ch1", "title": "第1章", "bg": "hinagu", "nodes": [
   { "scene": "prologue" },                                   // 会話だけのノード
   { "level": "1-1", "pre": "シーンID", "post": "シーンID" }    // pre: 初回の開始前 / post: 初回クリア後
 ]}]}
@@ -150,13 +186,13 @@ layout の文字：
 ### characters.json
 
 ```jsonc
-"lumi": {
-  "name": "ルミ", "title": "見習い錬金術師",
+"reirin": {
+  "name": "玲琳", "title": "黄家の雛女",
   "color": "#ff8fb7",            // 名前欄・仮立ち絵の髪色
   "sub": "#7a4cff",              // 仮立ち絵の服の色
   "expressions": {                // 表情 → 画像パス。空なら仮立ち絵を自動生成
-    "normal": "assets/characters/lumi_normal.png",
-    "smile": "assets/characters/lumi_smile.png"
+    "normal": "assets/characters/reirin_normal.png",
+    "smile": "assets/characters/reirin_smile.png"
   },
   "reactions": {                  // パズル中の吹き出し台詞（ランダム）
     "start": [...], "good": [...], "great": [...], "amazing": [...],
@@ -171,18 +207,18 @@ layout の文字：
 ### scenes.json
 
 ```jsonc
-"meet_sora": { "title": "先輩技師", "lines": [
-  { "bg": "town" },                                         // 背景変更（backgrounds.json のID）
-  { "show": "sora", "pos": "right", "expr": "think" },       // 立ち絵を出す left/center/right
-  { "char": "sora", "text": "やっぱり来たか、ルミ。" },        // セリフ（立ち絵が無ければ自動表示）
-  { "char": "lumi", "expr": "surprised", "text": "先輩！" },  // 表情を変えながら話す
+"meet_sora": { "title": "黄家の女官", "lines": [
+  { "bg": "hinagu" },                                         // 背景変更（backgrounds.json のID）
+  { "show": "tousetsu", "pos": "right", "expr": "think" },       // 立ち絵を出す left/center/right
+  { "char": "tousetsu", "text": "朱慧月様。このようなところで何を。" },        // セリフ（立ち絵が無ければ自動表示）
+  { "char": "reirin", "expr": "surprised", "text": "冬雪……！" },  // 表情を変えながら話す
   { "text": "ナレーション" },
   { "choice": [ { "text": "はい", "goto": "yes", "set": { "agreed": true } },
                 { "text": "いいえ", "goto": "no" } ] },
   { "label": "yes" },
   { "if": "agreed", "goto": "happy" },                      // フラグ分岐（"is": 値 で値比較）
   { "set": { "metSora": true } },
-  { "hide": "sora" },                                        // "all" で全員
+  { "hide": "tousetsu" },                                        // "all" で全員
   { "effect": "shake" },                                     // shake / flash
   { "wait": 500 },
   { "goto": "end" }, { "label": "end" }
@@ -193,7 +229,7 @@ layout の文字：
 
 ### backgrounds.json
 
-`{ "town": { "name": "港町", "css": "linear-gradient(...)" } }` または `"image": "assets/bg/town.jpg"`。
+`{ "hinagu": { "name": "雛宮", "css": "linear-gradient(...)" } }` または `"image": "assets/bg/town.jpg"`。
 
 ## データチェックとテスト
 

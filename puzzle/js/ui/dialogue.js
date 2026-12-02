@@ -2,9 +2,9 @@
 //
 // 1行の書式（どれか1つのキーを持つオブジェクト）:
 //   {"bg": "town"}                                  背景を切り替え
-//   {"show": "lumi", "pos": "left|center|right", "expr": "smile"}  立ち絵を出す
-//   {"hide": "lumi"}                                立ち絵を消す（"all" で全員）
-//   {"char": "lumi", "expr": "smile", "text": "…"}   セリフ（未表示なら自動で出す）
+//   {"show": "reirin", "pos": "left|center|right", "expr": "smile"}  立ち絵を出す
+//   {"hide": "reirin"}                                立ち絵を消す（"all" で全員）
+//   {"char": "reirin", "expr": "smile", "text": "…"}   セリフ（未表示なら自動で出す）
 //   {"text": "…"}                                   ナレーション
 //   {"choice": [{"text": "…", "goto": "label", "set": {"flag": true}}]}
 //   {"label": "name"} / {"goto": "name"}            ジャンプ
@@ -13,6 +13,7 @@
 //   {"effect": "shake|flash"} / {"wait": 500} / {"end": true}
 import { h, wait } from './dom.js';
 import { portrait, setPortrait } from './portrait.js';
+import { sceneVoiceId } from './voice.js';
 
 const SPEEDS = { slow: 55, normal: 30, fast: 12, instant: 0 };
 
@@ -69,9 +70,11 @@ export class DialoguePlayer {
       }
       if (l.text != null) {
         if (l.char) this.show(l.char, l.pos, l.expr, true);
-        await this.say(l.char, l.text);
+        const voiceId = l.char || l.voice ? sceneVoiceId(sceneId, pc - 1, l) : null;
+        await this.say(l.char, l.text, voiceId);
       }
     }
+    this.app.voice.stop();
     this.save.markSeen(sceneId);
     this.el.classList.remove('show');
     await wait(250);
@@ -97,7 +100,8 @@ export class DialoguePlayer {
   async setBg(id) {
     const bg = this.db.background(id);
     if (!bg) return;
-    const css = bg.image ? `center/cover no-repeat url("${bg.image}")` : bg.css;
+    // 画像があれば画像、読み込めなければ css のグラデーション（仮背景）
+    const css = bg.image ? `center/cover no-repeat url("${bg.image}"), ${bg.css || '#000'}` : bg.css;
     this.bg2.style.background = css;
     this.bg2.classList.add('in');
     await wait(this.skipping ? 0 : 400);
@@ -147,7 +151,7 @@ export class DialoguePlayer {
     this.el.classList.add('fx-' + name);
   }
 
-  async say(charId, text) {
+  async say(charId, text, voiceId = null) {
     const ch = charId ? this.db.character(charId) : null;
     this.nameEl.textContent = ch ? ch.name : '';
     this.nameEl.style.display = ch ? '' : 'none';
@@ -156,6 +160,8 @@ export class DialoguePlayer {
     for (const [id, c] of this.chars) c.el.classList.toggle('dim', !!charId && id !== charId);
     this.log.push({ name: ch?.name || '', text });
 
+    if (this.skipping) this.app.voice.stop();
+    else if (voiceId || charId) this.app.voice.play(voiceId, text, charId);
     const speed = SPEEDS[this.save.settings.textSpeed] ?? 30;
     this.textEl.textContent = '';
     this.box.classList.remove('done');
@@ -182,7 +188,7 @@ export class DialoguePlayer {
       timer = setInterval(() => {
         shown++;
         this.textEl.textContent = text.slice(0, shown);
-        if (shown % 2 === 0) this.app.sfx.play('text');
+        if (shown % 2 === 0 && !charId) this.app.sfx.play('text');
         if (shown >= text.length) finish();
       }, speed);
     });

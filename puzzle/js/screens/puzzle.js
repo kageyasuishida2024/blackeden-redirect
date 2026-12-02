@@ -5,6 +5,7 @@ import { h, wait, formatNum, starsText } from '../ui/dom.js';
 import { goalIconSvg } from '../ui/pieces.js';
 import { portrait, setPortrait } from '../ui/portrait.js';
 import { openModal } from '../ui/modal.js';
+import { reactionVoiceId, eventVoiceId } from '../ui/voice.js';
 
 const HINT_DELAY = 6000;
 const CONTINUE_MOVES = 5;
@@ -168,15 +169,18 @@ export class PuzzleScreen {
     const list = ch.reactions?.[kind];
     if (!list?.length) return;
     this.lastReaction = now;
-    this.say(list[Math.floor(Math.random() * list.length)], expr);
+    const i = Math.floor(Math.random() * list.length);
+    const owner = ch.reactionsOf || ch.id;
+    this.say(list[i], expr, null, reactionVoiceId(owner, kind, i));
   }
 
-  say(text, expr = null, charId = null) {
+  say(text, expr = null, charId = null, voiceId = null) {
     const ch = charId ? this.app.db.character(charId) : this.partner;
     if (!ch) return;
+    this.app.voice.play(voiceId, text, ch.id);
     if (this.partnerEl) setPortrait(this.partnerEl, ch, expr || 'normal');
     this.bubble.innerHTML = '';
-    this.bubble.append(h('b', { style: { color: ch.color } }, ch.name), h('span', {}, text));
+    this.bubble.append(h('b', {}, ch.short || ch.name), h('span', {}, text));
     this.bubble.classList.remove('show');
     void this.bubble.offsetWidth;
     this.bubble.classList.add('show');
@@ -205,7 +209,7 @@ export class PuzzleScreen {
       this.fired.add(i);
       // 会話シーンは初回のみ（"always": true で毎回）
       if (e.scene && (e.always || !this.app.save.hasSeen(e.scene))) await this.app.dialogue.play(e.scene);
-      if (e.say) this.say(e.say.text, e.say.expr, e.say.char);
+      if (e.say) this.say(e.say.text, e.say.expr, e.say.char, eventVoiceId(this.level.id, i, e.say));
     }
   }
 
@@ -271,7 +275,7 @@ export class PuzzleScreen {
         h('div.result-stars', {}, starEls),
         h('div.result-score', {}, formatNum(r.score)),
         rec.newBest ? h('div.badge', {}, 'ハイスコア更新！') : null,
-        h('p.small', {}, `最大連鎖 ${r.stats.maxCascade}  /  特殊結晶 ${r.stats.specials}個  /  ベスト ${starsText(this.app.save.stars(this.level.id))}`),
+        h('p.small', {}, `最大連鎖 ${r.stats.maxCascade}  /  特別な玉 ${r.stats.specials}個  /  ベスト ${starsText(this.app.save.stars(this.level.id))}`),
       ],
       buttons: [
         { label: 'マップ', value: 'map' },

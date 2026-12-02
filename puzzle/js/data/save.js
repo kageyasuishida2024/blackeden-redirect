@@ -1,12 +1,12 @@
 // セーブデータ（localStorage）。使えない環境ではメモリのみで動く。
-const KEY = 'm3proto.save.v1';
+const KEY = 'futsutsuka-proposal-demo.save.v1';
 
 const defaults = () => ({
   version: 1,
   levels: {}, // { [levelId]: { stars, best, clears, plays } }
   seen: {}, // { [sceneId]: true }
   flags: {}, // 会話の選択肢などで立てるフラグ
-  settings: { sound: true, textSpeed: 'normal' },
+  settings: { sound: true, textSpeed: 'normal', voice: true, tts: false, voiceVolume: 1 },
 });
 
 export class Save {

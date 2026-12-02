@@ -1,8 +1,9 @@
 {
-  "workshop": { "name": "錬金工房", "css": "radial-gradient(120% 80% at 50% 0%, #ffcf9e 0%, #c9785a 45%, #4a2a3a 100%)" },
-  "town": { "name": "港町の広場", "css": "linear-gradient(180deg, #8fd3ff 0%, #c7ecff 45%, #f6e7c8 70%, #d9b38c 100%)" },
-  "fountain": { "name": "光の泉", "css": "radial-gradient(90% 70% at 50% 60%, #b8fff3 0%, #4fb6d6 40%, #1d3f6e 100%)" },
-  "fountain_dark": { "name": "濁った泉", "css": "radial-gradient(90% 70% at 50% 60%, #6b7a86 0%, #3a4656 45%, #141a26 100%)" },
-  "night": { "name": "夜の屋根の上", "css": "linear-gradient(180deg, #0b1030 0%, #2a2a6a 55%, #6a4a8a 100%)" },
+  "hinagu": { "name": "雛宮", "image": "assets/bg/hinagu.jpg", "css": "radial-gradient(120% 80% at 50% 0%, #f7d9a8 0%, #c2503f 45%, #3a0f16 100%)" },
+  "hinagu_night": { "name": "乞巧節の夜", "image": "assets/bg/hinagu_night.jpg", "css": "linear-gradient(180deg, #070a22 0%, #1d1a4a 50%, #5a1e3a 100%)" },
+  "borohut": { "name": "雛宮の片隅のぼろ屋", "image": "assets/bg/borohut.jpg", "css": "linear-gradient(180deg, #5b5146 0%, #3a322a 55%, #1e1a16 100%)" },
+  "garden": { "name": "裏庭", "image": "assets/bg/garden.jpg", "css": "linear-gradient(180deg, #bfe3c9 0%, #7fae6e 50%, #3e5a2e 100%)" },
+  "pond": { "name": "池のほとり", "image": "assets/bg/pond.jpg", "css": "radial-gradient(90% 70% at 50% 65%, #c9f2ef 0%, #5aa6b0 45%, #1d3d52 100%)" },
+  "hall": { "name": "宮殿の広間", "image": "assets/bg/hall.jpg", "css": "radial-gradient(110% 80% at 50% 20%, #ffe3a6 0%, #b8322e 45%, #2a0a0e 100%)" },
   "black": { "name": "暗転", "css": "#000" }
 }

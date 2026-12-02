@@ -25,7 +25,20 @@ export class DB {
 
   /** テストやエディタから直接データを流し込む用 */
   setData({ characters = {}, backgrounds = {}, scenes = {}, levels = { levels: [] }, story = { chapters: [] } }) {
-    this.characters = characters;
+    // portraitOf: 見た目（立ち絵・色）を別キャラから借りる（例：慧月の姿の玲琳）
+    // reactionsOf: パズル中の台詞を別キャラから借りる
+    this.characters = {};
+    for (const [id, ch] of Object.entries(characters)) {
+      const look = ch.portraitOf ? characters[ch.portraitOf] || {} : {};
+      const talk = ch.reactionsOf ? characters[ch.reactionsOf] || {} : {};
+      this.characters[id] = {
+        id,
+        art: look.art, color: look.color, sub: look.sub, skin: look.skin, expressions: look.expressions,
+        reactions: talk.reactions,
+        ...ch,
+        ...(ch.portraitOf ? { art: look.art, expressions: look.expressions } : {}),
+      };
+    }
     this.backgrounds = backgrounds;
     this.scenes = scenes;
     this.levels = Object.fromEntries(levels.levels.map((l) => [l.id, l]));
@@ -64,6 +77,10 @@ export class DB {
         checkScene(n.post, `story(${ch.id})`);
       }
     }
+    for (const [id, ch] of Object.entries(this.characters)) {
+      if (ch.portraitOf && !this.characters[ch.portraitOf]) w(`character ${id}: portraitOf "${ch.portraitOf}" が見つかりません`);
+      if (ch.reactionsOf && !this.characters[ch.reactionsOf]) w(`character ${id}: reactionsOf "${ch.reactionsOf}" が見つかりません`);
+    }
     for (const lv of Object.values(this.levels)) {
       if (lv.partner && !this.characters[lv.partner]) w(`level ${lv.id}: パートナー "${lv.partner}" が見つかりません`);
       for (const e of lv.events || []) {
@@ -76,7 +93,7 @@ export class DB {
     for (const [id, sc] of Object.entries(this.scenes)) {
       const labels = new Set(sc.lines.filter((l) => l.label).map((l) => l.label));
       for (const line of sc.lines) {
-        const c = line.char || line.show || line.hide;
+        const c = line.char || line.show || (line.hide !== 'all' ? line.hide : null);
         if (c && !this.characters[c]) w(`scene ${id}: キャラ "${c}" が見つかりません`);
         if (line.bg && !this.backgrounds[line.bg]) w(`scene ${id}: 背景 "${line.bg}" が見つかりません`);
         const gotos = [line.goto, ...(line.choice || []).map((o) => o.goto)].filter(Boolean);
