@@ -93,11 +93,8 @@ code { background: rgba(255,255,255,.12); padding: 2px 6px; border-radius: 6px; 
   pointer-events: none; white-space: nowrap; overflow: hidden;
 }
 .portrait { position: relative; }
-.tmp-badge {
-  position: absolute; right: 4%; top: 6%; font-size: 11px; font-weight: 800; color: #fff;
-  background: rgba(0,0,0,.55); border: 1px solid rgba(255,255,255,.6); border-radius: 6px; padding: 1px 6px;
-}
-.partner-face .tmp-badge, .intro-face .tmp-badge { font-size: 8px; padding: 0 3px; top: 3%; right: 2%; }
+.portrait.no-art { display: none; }
+.partner-face:has(.no-art), .intro-face:has(.no-art) { display: none; }
 .title-deco { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
 .title-gem {
   position: absolute; width: 64px; height: 64px; opacity: .5;
@@ -371,3 +368,9 @@ code { background: rgba(255,255,255,.12); padding: 2px 6px; border-radius: 6px; 
 
 /* ボタンが3つのときは主ボタンを上段いっぱいに */
 .modal-buttons:has(.btn:nth-child(3)) .btn.primary { flex-basis: 100%; order: -1; }
+
+/* 小さい顔枠（パズルの相棒・ステージ開始画面）は立ち絵の上半分を拡大して顔を見せる */
+.partner-face .portrait, .intro-face .portrait { width: 100%; height: 100%; overflow: hidden; }
+.partner-face .portrait img, .intro-face .portrait img {
+  width: 190%; height: auto; max-width: none; margin-left: -45%; margin-top: 2%; object-fit: fill;
+}

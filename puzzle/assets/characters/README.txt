@@ -1,5 +1,5 @@
 立ち絵画像を置く場所。ファイル名は <キャラID>_<表情>.png（表情: normal smile sad angry surprised think）。
-無い表情は <キャラID>_normal.png で代用、それも無ければ仮絵（SVG）になる。
+無い表情は <キャラID>_normal.png で代用、それも無ければ立ち絵は出さない（名前と台詞のみ表示）。
 必要なファイルの一覧は node tools/assets.js で docs/素材リスト.md に出力される。
 
 ■ 現在置いている画像

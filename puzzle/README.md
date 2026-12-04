@@ -34,7 +34,7 @@
 
 | 種類 | 置き場所とファイル名 | 無いとき |
 | --- | --- | --- |
-| 立ち絵 | `assets/characters/<キャラ>_<表情>.png`（例 `reirin_smile.png`） | 「仮絵」札つきの仮の立ち絵 |
+| 立ち絵 | `assets/characters/<キャラ>_<表情>.png`（例 `reirin_smile.png`） | 立ち絵を出さない（名前と台詞のみ） |
 | 背景 | `assets/bg/<ID>.jpg`（`backgrounds.json` の `image`） | 色のグラデーション |
 | ボイス | `assets/voice/<ボイスID>.mp3`（例 `prologue_013.mp3`） | 無音（設定で「仮ボイス」をONにすると読み上げで代用） |
 
