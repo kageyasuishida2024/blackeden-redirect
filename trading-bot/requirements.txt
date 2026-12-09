@@ -1,0 +1,17 @@
+# 必須
+ccxt>=4.0            # 取引所統一API（残高・相場・発注）
+pandas>=2.0
+numpy>=1.24
+duckdb>=1.0          # 注文・約定・ローソク足の保存
+apscheduler>=3.10    # 定期実行
+fastapi>=0.110       # ダッシュボード
+uvicorn>=0.29
+pyyaml>=6.0
+
+# 任意（入っていれば自動で使う）
+# cryptofeed         # WebSocketでリアルタイム板・約定を受信
+# TA-Lib             # 指標計算（無ければpandas実装にフォールバック）
+# vectorbt           # パラメータ一括バックテスト
+# skfolio            # ポートフォリオ配分の最適化
+# quantstats         # HTML成績レポート
+# freqtrade          # strategies/ 以下のFreqtrade用戦略を使う場合

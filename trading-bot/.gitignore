@@ -1,0 +1,9 @@
+config.yaml
+.env
+data/
+reports/
+__pycache__/
+*.duckdb
+*.duckdb.wal
+.pytest_cache/
+STOP
