@@ -2,47 +2,89 @@
   "levels": [
     {
       "id": "1-1",
-      "name": "ぼろ屋の大掃除",
+      "name": "大広間の大掃除",
       "moves": 20,
       "colors": 5,
-      "stars": [3000, 9000, 16000],
-      "goals": [{"type": "score"}],
-      "partner": "reirin_k",
-      "intro": "まずはお掃除。目標の点数をめざしましょう。",
+      "stars": [
+        3000,
+        9000,
+        16000
+      ],
+      "goals": [
+        {
+          "type": "score"
+        }
+      ],
+      "partner": "violetta",
+      "intro": "まずは大広間のお掃除。目標の点数をめざしましょう。",
       "events": [
-        {"on": "start", "scene": "tut_basic"},
+        {
+          "on": "start",
+          "scene": "tut_basic"
+        },
         {
           "on": "score",
           "value": 3000,
-          "say": {"char": "reirin_k", "expr": "smile", "text": "目標達成ですわ。もっと磨いてしまいましょう！"}
+          "say": {
+            "char": "violetta",
+            "expr": "smile",
+            "text": "目標達成ですわ。もっと磨いてしまいましょう！"
+          }
         }
       ]
     },
     {
       "id": "1-2",
-      "name": "裏庭を耕す",
+      "name": "運河の市場で仕入れ",
       "moves": 20,
       "colors": 5,
-      "stars": [3000, 10000, 18000],
-      "goals": [{"type": "collect", "color": 0, "count": 20}, {"type": "collect", "color": 4, "count": 20}],
-      "partner": "riri",
-      "intro": "紅玉と青玉を集めて、畑の肥やしにするそうです……。",
+      "stars": [
+        3000,
+        10000,
+        18000
+      ],
+      "goals": [
+        {
+          "type": "collect",
+          "color": 0,
+          "count": 20
+        },
+        {
+          "type": "collect",
+          "color": 4,
+          "count": 20
+        }
+      ],
+      "partner": "nina",
+      "intro": "紅玉と青玉のガラスを集めて仕入れましょう。",
       "events": [
         {
           "on": "start",
-          "say": {"char": "riri", "expr": "surprised", "text": "慧月様が鍬を……!? 四つそろえると「帯」ができるみたいです！"}
+          "say": {
+            "char": "nina",
+            "expr": "surprised",
+            "text": "お嬢様が値切ってる……!? 四つそろえると「ライン」ができるみたいです！"
+          }
         }
       ]
     },
     {
       "id": "1-3",
-      "name": "池の泥さらい",
+      "name": "ゴンドラ乗り場の泥さらい",
       "moves": 30,
       "colors": 5,
-      "stars": [10000, 30000, 50000],
-      "goals": [{"type": "jelly"}],
-      "partner": "tousetsu",
-      "intro": "汚れの上で玉を消して、池をきれいに。",
+      "stars": [
+        10000,
+        30000,
+        50000
+      ],
+      "goals": [
+        {
+          "type": "jelly"
+        }
+      ],
+      "partner": "luca",
+      "intro": "泥の上でガラス玉を消して、乗り場をきれいに。",
       "jelly": [
         ".........",
         ".111.111.",
@@ -54,16 +96,29 @@
         ".111.111.",
         "........."
       ],
-      "events": [{"on": "start", "scene": "tut_jelly"}]
+      "events": [
+        {
+          "on": "start",
+          "scene": "tut_jelly"
+        }
+      ]
     },
     {
       "id": "1-4",
-      "name": "凍える夜の井戸",
+      "name": "凍える冬の運河",
       "moves": 25,
       "colors": 5,
-      "stars": [3000, 10000, 18000],
-      "goals": [{"type": "frost"}],
-      "partner": "riri",
+      "stars": [
+        3000,
+        10000,
+        18000
+      ],
+      "goals": [
+        {
+          "type": "frost"
+        }
+      ],
+      "partner": "nina",
       "intro": "氷はとなりで玉を消すと割れます。",
       "layout": [
         ".........",
@@ -76,18 +131,39 @@
         ".........",
         "........."
       ],
-      "events": [{"on": "start", "say": {"char": "riri", "expr": "sad", "text": "井戸が凍っちゃってます……となりで消すと割れるみたいです"}}]
+      "events": [
+        {
+          "on": "start",
+          "say": {
+            "char": "nina",
+            "expr": "sad",
+            "text": "運河が凍っちゃってます……となりで消すと割れるみたいです"
+          }
+        }
+      ]
     },
     {
       "id": "1-5",
-      "name": "雨どいの簪",
+      "name": "ガラス工房の落とし物",
       "moves": 32,
       "colors": 5,
-      "stars": [20000, 30000, 40000],
-      "goals": [{"type": "ingredient", "count": 2}],
-      "ingredients": {"maxOnBoard": 2, "spawnEvery": 2},
-      "partner": "shinu",
-      "intro": "簪（かんざし）を一番下まで落としましょう。",
+      "stars": [
+        20000,
+        30000,
+        40000
+      ],
+      "goals": [
+        {
+          "type": "ingredient",
+          "count": 2
+        }
+      ],
+      "ingredients": {
+        "maxOnBoard": 2,
+        "spawnEvery": 2
+      },
+      "partner": "amalia",
+      "intro": "ガラスの指輪を一番下まで落としましょう。",
       "layout": [
         "#...I...#",
         ".........",
@@ -99,17 +175,39 @@
         ".........",
         "#.......#"
       ],
-      "events": [{"on": "start", "say": {"char": "shinu", "expr": "normal", "text": "簪は消えん。下の玉を消して落とせ。"}}]
+      "events": [
+        {
+          "on": "start",
+          "say": {
+            "char": "amalia",
+            "expr": "normal",
+            "text": "指輪は消えないんです。下の玉を消して落としてください！"
+          }
+        }
+      ]
     },
     {
       "id": "1-6",
-      "name": "呪符の封印",
+      "name": "宝物庫の錠前",
       "moves": 28,
       "colors": 5,
-      "stars": [4000, 14000, 24000],
-      "goals": [{"type": "lock"}, {"type": "collect", "color": 2, "count": 15}],
-      "partner": "reirin_k",
-      "intro": "呪符で封じられた玉は動かせません。そろえて解きましょう。",
+      "stars": [
+        4000,
+        14000,
+        24000
+      ],
+      "goals": [
+        {
+          "type": "lock"
+        },
+        {
+          "type": "collect",
+          "color": 2,
+          "count": 15
+        }
+      ],
+      "partner": "violetta",
+      "intro": "錠前のかかった玉は動かせません。そろえて外しましょう。",
       "layout": [
         ".........",
         ".L.....L.",
@@ -122,23 +220,42 @@
         "........."
       ],
       "events": [
-        {"on": "start", "say": {"char": "keigetsu_r", "expr": "smile", "text": "ふふ、その呪符、解けるものなら解いてごらんなさい。"}},
+        {
+          "on": "start",
+          "say": {
+            "char": "beatrice",
+            "expr": "normal",
+            "text": "その錠前、外せるものなら外してごらんなさい。"
+          }
+        },
         {
           "on": "moves",
           "value": 10,
-          "say": {"char": "keigetsu_r", "expr": "surprised", "text": "うそ、どうして解けるのよ……！"}
+          "say": {
+            "char": "beatrice",
+            "expr": "surprised",
+            "text": "……まさか、本当に外すとは。"
+          }
         }
       ]
     },
     {
       "id": "1-7",
-      "name": "茶会の茶器磨き",
+      "name": "舞踏会の銀器磨き",
       "moves": 30,
       "colors": 5,
-      "stars": [15000, 50000, 70000],
-      "goals": [{"type": "jelly"}],
-      "partner": "riri",
-      "intro": "二重の汚れは二回消して落とします。",
+      "stars": [
+        15000,
+        50000,
+        70000
+      ],
+      "goals": [
+        {
+          "type": "jelly"
+        }
+      ],
+      "partner": "nina",
+      "intro": "二重の曇りは二回消して落とします。",
       "layout": [
         "##.....##",
         "#.......#",
@@ -164,14 +281,29 @@
     },
     {
       "id": "1-8",
-      "name": "殿下の御前",
+      "name": "王太子の御前",
       "moves": 35,
       "colors": 5,
-      "stars": [20000, 45000, 60000],
-      "goals": [{"type": "jelly"}, {"type": "ingredient", "count": 1}],
-      "ingredients": {"maxOnBoard": 1, "spawnEvery": 2},
-      "partner": "reirin_k",
-      "intro": "汚れを落とし、簪をお届けしましょう。",
+      "stars": [
+        20000,
+        45000,
+        60000
+      ],
+      "goals": [
+        {
+          "type": "jelly"
+        },
+        {
+          "type": "ingredient",
+          "count": 1
+        }
+      ],
+      "ingredients": {
+        "maxOnBoard": 1,
+        "spawnEvery": 2
+      },
+      "partner": "violetta",
+      "intro": "床を清め、ガラスの指輪をお届けしましょう。",
       "layout": [
         "....I....",
         ".........",
@@ -194,7 +326,17 @@
         ".1.....1.",
         ".1111111."
       ],
-      "events": [{"on": "moves", "value": 5, "say": {"char": "gyoumei", "expr": "think", "text": "……あと五手。どう出る、朱慧月。"}}]
+      "events": [
+        {
+          "on": "moves",
+          "value": 5,
+          "say": {
+            "char": "leonardo",
+            "expr": "think",
+            "text": "……あと五手。どう出る、ヴィオレッタ。"
+          }
+        }
+      ]
     }
   ]
 }

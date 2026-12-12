@@ -2,20 +2,20 @@
   "chapters": [
     {
       "id": "ch1",
-      "title": "第一章 胡蝶とネズミのとりかえ",
-      "bg": "hinagu",
+      "title": "第一章 仮面の夜と下働き令嬢",
+      "bg": "palazzo",
       "nodes": [
         {"scene": "prologue"},
         {"level": "1-1", "post": "after_1_1"},
         {"level": "1-2"},
-        {"level": "1-3", "pre": "meet_tousetsu"},
+        {"level": "1-3", "pre": "meet_luca"},
         {"level": "1-4"},
-        {"level": "1-5", "pre": "shinu_appears"},
-        {"level": "1-6", "pre": "keigetsu_taunts"},
-        {"level": "1-7", "pre": "before_tea"},
-        {"level": "1-8", "pre": "before_boss", "post": "ch1_end"}
+        {"level": "1-5", "pre": "amalia_visits"},
+        {"level": "1-6", "pre": "beatrice_test"},
+        {"level": "1-7", "pre": "before_ball"},
+        {"level": "1-8", "pre": "before_prince", "post": "ch1_end"}
       ]
     },
-    {"id": "ch2", "title": "第二章（提案時に構成をご相談）", "bg": "hinagu_night", "nodes": []}
+    {"id": "ch2", "title": "第二章（構成はご相談）", "bg": "carnival", "nodes": []}
   ]
 }

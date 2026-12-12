@@ -107,10 +107,10 @@ export function goalIconSvg(goal) {
 export function goalLabel(goal) {
   switch (goal.type) {
     case 'collect': return `${PALETTE[goal.color]?.name ?? '玉'}を集める`;
-    case 'ingredient': return '簪を下まで落とす';
+    case 'ingredient': return 'ガラスの指輪を下まで落とす';
     case 'jelly': return '汚れを全部落とす';
     case 'frost': return '氷を割る';
-    case 'lock': return '呪符の封印を解く';
+    case 'lock': return '錠前を外す';
     default: return '目標スコアに到達';
   }
 }

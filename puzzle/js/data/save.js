@@ -1,5 +1,5 @@
 // セーブデータ（localStorage）。使えない環境ではメモリのみで動く。
-const KEY = 'futsutsuka-proposal-demo.save.v1';
+const KEY = 'proposal-demo-venezia.save.v1';
 
 const defaults = () => ({
   version: 1,

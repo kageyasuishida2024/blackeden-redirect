@@ -59,7 +59,7 @@ for (const [id, exprs] of Object.entries(used)) {
   for (const e of EXPRS.filter((x) => exprs.has(x))) lines.push(`- ${mark(`${ch.art}_${e}.png`)} \`${ch.art}_${e}.png\``);
   lines.push('');
 }
-lines.push('※ 入れ替わり中のキャラ（慧月の姿の玲琳など）は、見た目の持ち主の立ち絵を使います。', '');
+lines.push('※ portraitOf を指定したキャラ（変装・入れ替わりなど）は、見た目の持ち主の立ち絵を使います。', '');
 lines.push('## 背景（JPG・横長／スマホ縦画面でも中央が見えるもの）', '');
 for (const [id, bg] of Object.entries(backgrounds)) if (bg.image) lines.push(`- ${mark(bg.image)} \`${bg.image}\` … ${bg.name}`);
 lines.push('', `## ボイス（${VOICE_DIR}<ボイスID>${VOICE_EXT}）全${voices.length}本`, '');

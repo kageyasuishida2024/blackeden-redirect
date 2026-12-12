@@ -1,259 +1,116 @@
 {
-  "reirin": {
-    "name": "黄 玲琳",
-    "short": "玲琳",
-    "title": "黄家の雛女／殿下の胡蝶",
-    "art": "assets/characters/reirin",
-    "color": "#3a2a22",
-    "sub": "#e8b830",
-    "skin": "#fbe9dc",
-    "ttsPitch": 1.25,
+  "violetta": {
+    "name": "ヴィオレッタ",
+    "short": "ヴィオレッタ",
+    "title": "主人公／断罪された悪役令嬢",
+    "art": "assets/characters/violetta",
+    "color": "#7a2a52",
+    "ttsPitch": 1.2,
     "reactions": {
-      "start": [
-        "まあ、なんて楽しそうなお仕事でしょう。",
-        "体が動くって素敵ですわね。"
-      ],
-      "good": [
-        "ふふ、順調ですわ。",
-        "まあ、きれいに片づきました。"
-      ],
-      "great": [
-        "なんて爽快なのでしょう！",
-        "息も切れませんわ！"
-      ],
-      "amazing": [
-        "この体、どこまでも動けますわ……！",
-        "まあまあまあ！"
-      ],
-      "special": [
-        "よい道具ができましたね。",
-        "これは役に立ちそうですわ。"
-      ],
-      "combo": [
-        "合わせ技ですわね！",
-        "えいっ！"
-      ],
-      "low": [
-        "あと少し、粘りましょう。",
-        "根気、根気ですわ。"
-      ],
-      "win": [
-        "今日もよく働きましたわ。"
-      ],
-      "lose": [
-        "まあ……でも、明日もありますもの。"
-      ]
+      "start": ["さあ、働きますわよ！", "下働き、上等ですわ。"],
+      "good": ["おーっほっほ、順調ですわ！", "わたくしにかかればこの通り。"],
+      "great": ["なんて爽快なのかしら！", "見まして？ 今の手際！"],
+      "amazing": ["わたくし、天才ではなくて!?", "まあまあまあ！"],
+      "special": ["良い道具ができましたわね。", "これは使えますわ。"],
+      "combo": ["合わせ技ですわ！", "えいっ！"],
+      "low": ["あと少し、粘りますわよ。", "令嬢の意地、見せてさしあげますわ。"],
+      "win": ["今日もよく働きましたわ！"],
+      "lose": ["くっ……明日こそは！"]
     }
   },
-  "keigetsu": {
-    "name": "朱 慧月",
-    "short": "慧月",
-    "title": "朱家の雛女／雛宮のどぶネズミ",
-    "art": "assets/characters/keigetsu",
-    "color": "#2a1a1a",
-    "sub": "#c8323c",
-    "skin": "#f6e2d6",
-    "ttsPitch": 1.05,
-    "reactions": {
-      "start": [
-        "ふん、せいぜいあがきなさい。"
-      ],
-      "good": [
-        "……まぐれよ。"
-      ],
-      "great": [
-        "な、なによそれ。"
-      ],
-      "amazing": [
-        "うそでしょう!?"
-      ],
-      "special": [
-        "小賢しいわね。"
-      ],
-      "combo": [
-        "ちょっと！"
-      ],
-      "low": [
-        "ほら、もう後がないわよ。"
-      ],
-      "win": [
-        "……今回だけよ。"
-      ],
-      "lose": [
-        "見なさい、わたくしの言った通りよ。"
-      ]
-    }
-  },
-  "reirin_k": {
-    "name": "玲琳",
-    "short": "玲琳",
-    "title": "慧月の姿になった玲琳",
-    "portraitOf": "keigetsu",
-    "ttsPitch": 1.25,
-    "reactionsOf": "reirin"
-  },
-  "keigetsu_r": {
-    "name": "慧月",
-    "short": "慧月",
-    "title": "玲琳の姿になった慧月",
-    "portraitOf": "reirin",
-    "ttsPitch": 1.05,
-    "reactionsOf": "keigetsu"
-  },
-  "gyoumei": {
-    "name": "詠 尭明",
-    "short": "尭明",
-    "title": "皇太子",
-    "art": "assets/characters/gyoumei",
-    "color": "#1c1a24",
-    "sub": "#2e3f8f",
-    "skin": "#f3dfd2",
-    "ttsPitch": 0.8,
-    "reactions": {
-      "start": [
-        "見せてもらおうか。"
-      ],
-      "good": [
-        "悪くない。"
-      ],
-      "great": [
-        "ほう……。"
-      ],
-      "amazing": [
-        "……驚いたな。"
-      ],
-      "special": [
-        "面白い手を使う。"
-      ],
-      "combo": [
-        "見事だ。"
-      ],
-      "low": [
-        "焦るな。"
-      ],
-      "win": [
-        "よくやった。"
-      ],
-      "lose": [
-        "次がある。"
-      ]
-    }
-  },
-  "shinu": {
-    "name": "辰宇",
-    "short": "辰宇",
-    "title": "鷲官長",
-    "art": "assets/characters/shinu",
-    "color": "#2b2b30",
-    "sub": "#3d4a3a",
-    "skin": "#f0dccd",
-    "ttsPitch": 0.75,
-    "reactions": {
-      "start": [
-        "……妙な真似はするな。"
-      ],
-      "good": [
-        "…………。"
-      ],
-      "great": [
-        "手際はいいな。"
-      ],
-      "amazing": [
-        "何者だ、お前は。"
-      ],
-      "special": [
-        "ほう。"
-      ],
-      "combo": [
-        "……っ。"
-      ],
-      "low": [
-        "時間がないぞ。"
-      ],
-      "win": [
-        "……認めよう。"
-      ],
-      "lose": [
-        "そこまでだ。"
-      ]
-    }
-  },
-  "riri": {
-    "name": "莉莉",
-    "short": "莉莉",
-    "title": "朱家の女官",
-    "art": "assets/characters/riri",
-    "color": "#4a2a1c",
-    "sub": "#d0705a",
-    "skin": "#fbe6d8",
+  "amalia": {
+    "name": "アマーリア",
+    "short": "アマーリア",
+    "title": "皆に愛される男爵令嬢",
+    "art": "assets/characters/amalia",
+    "color": "#c79a2e",
     "ttsPitch": 1.35,
     "reactions": {
-      "start": [
-        "ほ、本当にやるんですか？"
-      ],
-      "good": [
-        "慧月様、すごい……！"
-      ],
-      "great": [
-        "えっ、えっ、どうなってるの!?"
-      ],
-      "amazing": [
-        "こんなの見たことない……！"
-      ],
-      "special": [
-        "なんか光ってます！"
-      ],
-      "combo": [
-        "わわっ！"
-      ],
-      "low": [
-        "あと少しですよ！"
-      ],
-      "win": [
-        "やりましたね！"
-      ],
-      "lose": [
-        "うう、もう一回……！"
-      ]
+      "start": ["ヴィオレッタ様、がんばってください！"],
+      "good": ["わあ、すごいです！"],
+      "great": ["きらきらしてます……！"],
+      "amazing": ["ヴィオレッタ様って、本当はすごい方なんですね！"],
+      "special": ["きれいなガラス！"],
+      "combo": ["わわっ！"],
+      "low": ["あと少しです！"],
+      "win": ["やりましたね！"],
+      "lose": ["次はきっと大丈夫です！"]
     }
   },
-  "tousetsu": {
-    "name": "冬雪",
-    "short": "冬雪",
-    "title": "黄家の女官",
-    "art": "assets/characters/tousetsu",
-    "color": "#262630",
-    "sub": "#8a8fa8",
-    "skin": "#f6e5da",
+  "leonardo": {
+    "name": "レオナルド",
+    "short": "レオナルド",
+    "title": "王太子",
+    "art": "assets/characters/leonardo",
+    "color": "#2e3f8f",
+    "ttsPitch": 0.8,
+    "reactions": {
+      "start": ["見せてもらおうか。"],
+      "good": ["悪くない。"],
+      "great": ["ほう……。"],
+      "amazing": ["……君は、本当にあのヴィオレッタか？"],
+      "special": ["面白い手を使う。"],
+      "combo": ["見事だ。"],
+      "low": ["焦るな。"],
+      "win": ["よくやった。"],
+      "lose": ["次がある。"]
+    }
+  },
+  "luca": {
+    "name": "ルカ",
+    "short": "ルカ",
+    "title": "近衛隊長",
+    "art": "assets/characters/luca",
+    "color": "#3d4a3a",
+    "ttsPitch": 0.75,
+    "reactions": {
+      "start": ["……妙な真似はするなよ。"],
+      "good": ["…………。"],
+      "great": ["手際はいいな。"],
+      "amazing": ["何者なんだ、お前は。"],
+      "special": ["ほう。"],
+      "combo": ["……っ。"],
+      "low": ["時間がないぞ。"],
+      "win": ["……認めよう。"],
+      "lose": ["そこまでだ。"]
+    }
+  },
+  "nina": {
+    "name": "ニーナ",
+    "short": "ニーナ",
+    "title": "ヴィオレッタの侍女",
+    "art": "assets/characters/nina",
+    "color": "#d0705a",
+    "ttsPitch": 1.35,
+    "reactions": {
+      "start": ["お、お嬢様、本当にやるんですか？"],
+      "good": ["お嬢様、すごい……！"],
+      "great": ["えっ、えっ、どうなってるんですか!?"],
+      "amazing": ["こんなの見たことありません！"],
+      "special": ["なんか光ってます！"],
+      "combo": ["わわっ！"],
+      "low": ["あと少しですよ！"],
+      "win": ["やりましたね、お嬢様！"],
+      "lose": ["うう、もう一回……！"]
+    }
+  },
+  "beatrice": {
+    "name": "ベアトリーチェ",
+    "short": "ベアトリーチェ",
+    "title": "宮殿の女官長",
+    "art": "assets/characters/beatrice",
+    "color": "#4a4a62",
     "ttsPitch": 0.95,
     "reactions": {
-      "start": [
-        "お手並み拝見いたします。"
-      ],
-      "good": [
-        "結構です。"
-      ],
-      "great": [
-        "……見事です。"
-      ],
-      "amazing": [
-        "…………。"
-      ],
-      "special": [
-        "お使いください。"
-      ],
-      "combo": [
-        "お見事。"
-      ],
-      "low": [
-        "お急ぎを。"
-      ],
-      "win": [
-        "お疲れさまでございました。"
-      ],
-      "lose": [
-        "…………。"
-      ]
+      "start": ["お手並み拝見いたします。"],
+      "good": ["結構です。"],
+      "great": ["……見事です。"],
+      "amazing": ["…………。"],
+      "special": ["お使いなさい。"],
+      "combo": ["お見事。"],
+      "low": ["お急ぎなさい。"],
+      "win": ["本日はここまで。"],
+      "lose": ["やり直しです。"]
     }
   }
 }

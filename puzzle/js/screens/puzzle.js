@@ -275,7 +275,7 @@ export class PuzzleScreen {
         h('div.result-stars', {}, starEls),
         h('div.result-score', {}, formatNum(r.score)),
         rec.newBest ? h('div.badge', {}, 'ハイスコア更新！') : null,
-        h('p.small', {}, `最大連鎖 ${r.stats.maxCascade}  /  特別な玉 ${r.stats.specials}個  /  ベスト ${starsText(this.app.save.stars(this.level.id))}`),
+        h('p.small', {}, `最大連鎖 ${r.stats.maxCascade}  /  特別なガラス ${r.stats.specials}個  /  ベスト ${starsText(this.app.save.stars(this.level.id))}`),
       ],
       buttons: [
         { label: 'マップ', value: 'map' },

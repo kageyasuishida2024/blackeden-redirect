@@ -25,7 +25,7 @@ export class DB {
 
   /** テストやエディタから直接データを流し込む用 */
   setData({ characters = {}, backgrounds = {}, scenes = {}, levels = { levels: [] }, story = { chapters: [] } }) {
-    // portraitOf: 見た目（立ち絵・色）を別キャラから借りる（例：慧月の姿の玲琳）
+    // portraitOf: 見た目（立ち絵・色）を別キャラから借りる（例：変装・入れ替わりなど）
     // reactionsOf: パズル中の台詞を別キャラから借りる
     this.characters = {};
     for (const [id, ch] of Object.entries(characters)) {

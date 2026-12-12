@@ -1,151 +1,456 @@
 {
   "prologue": {
-    "title": "プロローグ 乞巧節の夜",
+    "title": "プロローグ 仮面舞踏会の夜",
     "lines": [
-      {"bg": "hinagu"},
-      {"text": "詠国の後宮の奥、雛宮。\n次代の妃となる五人の「雛女」が、ここで研鑽を積んでいる。"},
-      {"text": "黄家の雛女・黄玲琳。\n病弱ながら誰にでも優しく、「殿下の胡蝶」と慕われる少女。"},
-      {"text": "朱家の雛女・朱慧月。\n嫉妬深く、陰で「雛宮のどぶネズミ」と蔑まれる少女。"},
-      {"bg": "hinagu_night"},
-      {"show": "keigetsu", "pos": "right", "expr": "angry"},
-      {"char": "keigetsu", "text": "どうしてあの子ばかり……。いいわ、全部いただいてあげる。"},
-      {"effect": "flash"},
-      {"text": "乞巧節の夜。慧月の禁じられた道術が、ふたりの身体を入れ替えた。"},
-      {"hide": "all"},
-      {"bg": "borohut"},
-      {"text": "――翌朝。"},
-      {"show": "reirin_k", "pos": "center", "expr": "surprised"},
-      {"char": "reirin_k", "text": "……あら？ ここは……それに、この手……。"},
-      {"char": "reirin_k", "expr": "think", "text": "まあ。わたくし、慧月様のお姿になっておりますわね。"},
-      {"char": "reirin_k", "expr": "surprised", "text": "それに……咳が出ません。熱もない。息が、いくらでも吸えますわ！"},
+      {
+        "bg": "palazzo"
+      },
+      {
+        "text": "運河と運河がつながる水の都、セレニッシマ王国。\n（ヴェネツィアをモデルにした架空の王国です）"
+      },
+      {
+        "text": "公爵令嬢ヴィオレッタ。\n王太子の婚約者にして、「宮廷一の悪役令嬢」と噂される少女。"
+      },
+      {
+        "bg": "carnival"
+      },
+      {
+        "text": "年に一度のカーニバル。仮面舞踏会の夜――。"
+      },
+      {
+        "show": "leonardo",
+        "pos": "right",
+        "expr": "angry"
+      },
+      {
+        "char": "leonardo",
+        "text": "ヴィオレッタ。アマーリア嬢への数々の嫌がらせ、もはや見過ごせない。"
+      },
+      {
+        "show": "amalia",
+        "pos": "left",
+        "expr": "sad"
+      },
+      {
+        "char": "amalia",
+        "text": "で、殿下……わたし、そこまでは……。"
+      },
+      {
+        "char": "leonardo",
+        "text": "婚約は破棄する。そして君には、王宮の下働きとして一から仕えてもらう。"
+      },
+      {
+        "effect": "flash"
+      },
+      {
+        "hide": "all"
+      },
+      {
+        "show": "violetta",
+        "pos": "center",
+        "expr": "surprised"
+      },
+      {
+        "char": "violetta",
+        "text": "……下働き。わたくしが、ですの？"
+      },
+      {
+        "char": "violetta",
+        "expr": "think",
+        "text": "（嫌がらせなんて、身に覚えはありませんけれど……今ここで騒いでも無駄ですわね）"
+      },
       {
         "choice": [
-          {"text": "嘆いている場合じゃない", "set": {"route": "calm"}, "goto": "calm"},
-          {"text": "……喜んでる？", "set": {"route": "joy"}, "goto": "joy"}
+          {
+            "text": "毅然と受け入れる",
+            "set": {
+              "route": "proud"
+            },
+            "goto": "proud"
+          },
+          {
+            "text": "……ちょっと楽しそう？",
+            "set": {
+              "route": "joy"
+            },
+            "goto": "joy"
+          }
         ]
       },
-      {"label": "calm"},
-      {"char": "reirin_k", "expr": "normal", "text": "ええ。嘆くより先に、できることをいたしましょう。"},
-      {"goto": "end"},
-      {"label": "joy"},
-      {"char": "reirin_k", "expr": "smile", "text": "だって、走っても倒れない体ですもの！ 試さない手はありませんわ。"},
-      {"label": "end"},
-      {"char": "reirin_k", "expr": "smile", "text": "まずはこのぼろ屋のお掃除から。ふふ、腕が鳴りますわね。"}
+      {
+        "label": "proud"
+      },
+      {
+        "char": "violetta",
+        "expr": "normal",
+        "text": "謹んでお受けいたしますわ。公爵家の娘の働きぶり、とくとご覧あそばせ。"
+      },
+      {
+        "goto": "end"
+      },
+      {
+        "label": "joy"
+      },
+      {
+        "char": "violetta",
+        "expr": "smile",
+        "text": "（窮屈なドレスも、退屈なお茶会もなし……あら？ 案外悪くないのでは？）"
+      },
+      {
+        "label": "end"
+      },
+      {
+        "hide": "all"
+      },
+      {
+        "bg": "attic"
+      },
+      {
+        "text": "――翌朝。王宮の屋根裏、使用人部屋。"
+      },
+      {
+        "show": "violetta",
+        "pos": "center",
+        "expr": "smile"
+      },
+      {
+        "char": "violetta",
+        "text": "さあ、まずは大広間のお掃除から。おーっほっほ、腕が鳴りますわ！"
+      }
     ]
   },
   "tut_basic": {
     "title": "遊び方",
     "lines": [
-      {"show": "reirin_k", "pos": "left", "expr": "smile"},
-      {"char": "reirin_k", "text": "となり合う玉を入れ替えて、同じ色を三つ以上そろえると消えますわ。"},
-      {"char": "reirin_k", "text": "四つそろえると一列を払う「帯」、L字やT字なら弾ける「爆竹」、五つなら同じ色をすべて消す「虹玉」ができますの。"},
-      {"char": "reirin_k", "expr": "normal", "text": "特別な玉どうしを入れ替えると……ふふ、試してごらんなさいませ。"}
+      {
+        "show": "violetta",
+        "pos": "left",
+        "expr": "smile"
+      },
+      {
+        "char": "violetta",
+        "text": "となり合うガラス玉を入れ替えて、同じ色を三つ以上そろえると消えますわ。"
+      },
+      {
+        "char": "violetta",
+        "text": "四つそろえると一列を払う「ライン」、L字やT字は周りを吹き飛ばす「花火」。"
+      },
+      {
+        "char": "violetta",
+        "expr": "normal",
+        "text": "五つそろえれば「虹ガラス」。入れ替えた色をまとめて消してしまいますの。"
+      },
+      {
+        "char": "violetta",
+        "text": "特別なガラス同士を入れ替えると、もっとすごいことが起きますわよ。"
+      },
+      {
+        "hide": "all"
+      }
     ]
   },
   "after_1_1": {
-    "title": "朱家の女官",
+    "title": "侍女ニーナ",
     "lines": [
-      {"bg": "borohut"},
-      {"show": "reirin_k", "pos": "left", "expr": "smile"},
-      {"char": "reirin_k", "text": "見違えるほどきれいになりましたわ。"},
-      {"show": "riri", "pos": "right", "expr": "surprised"},
-      {"char": "riri", "text": "け、慧月様!? ご自分で床を磨いてらっしゃる……!?"},
-      {"char": "reirin_k", "expr": "normal", "text": "あら、あなたは……莉莉さん、でしたかしら。"},
-      {"char": "riri", "expr": "think", "text": "（いつもなら物を投げてくるのに……熱でもあるのかしら）"},
-      {"if": "route", "is": "joy", "goto": "joy"},
-      {"char": "reirin_k", "text": "手伝ってくださると、とても助かりますわ。"},
-      {"goto": "end"},
-      {"label": "joy"},
-      {"char": "reirin_k", "expr": "smile", "text": "次は裏庭を耕しますの。一緒にいかが？"},
-      {"label": "end"},
-      {"char": "riri", "expr": "sad", "text": "……は、はい……。"}
+      {
+        "bg": "attic"
+      },
+      {
+        "show": "nina",
+        "pos": "right",
+        "expr": "surprised"
+      },
+      {
+        "char": "nina",
+        "text": "お、お嬢様ー！ 下働きになったって本当ですか!?"
+      },
+      {
+        "show": "violetta",
+        "pos": "left",
+        "expr": "smile"
+      },
+      {
+        "char": "violetta",
+        "text": "あらニーナ。見てくださる？ 大広間がぴかぴかですわ。"
+      },
+      {
+        "char": "nina",
+        "expr": "sad",
+        "text": "そういう問題じゃありませんっ！ ……でも、お嬢様についていきます。わたしも働きます！"
+      },
+      {
+        "if": "route",
+        "is": "joy",
+        "goto": "joy"
+      },
+      {
+        "char": "violetta",
+        "expr": "normal",
+        "text": "頼もしいですわ。次は市場で仕入れですって。"
+      },
+      {
+        "goto": "end"
+      },
+      {
+        "label": "joy"
+      },
+      {
+        "char": "violetta",
+        "expr": "smile",
+        "text": "ふふ、実はちょっと楽しいんですの。内緒ですわよ。次は市場で仕入れですって。"
+      },
+      {
+        "label": "end"
+      },
+      {
+        "hide": "all"
+      }
     ]
   },
   "tut_jelly": {
-    "title": "遊び方：汚れ",
+    "title": "汚れの落とし方",
     "lines": [
-      {"show": "riri", "pos": "right", "expr": "normal"},
-      {"char": "riri", "text": "色のついたマスは「汚れ」です。その上で玉を消すと、きれいになります。"},
-      {"char": "riri", "text": "二重の汚れは二回消さないと落ちません！"}
+      {
+        "show": "luca",
+        "pos": "right",
+        "expr": "normal"
+      },
+      {
+        "char": "luca",
+        "text": "乗り場の床が泥だらけだ。泥の上で玉を消せば落ちる。"
+      },
+      {
+        "char": "luca",
+        "text": "濃い泥は二度消さないと落ちん。……せいぜい励め。"
+      },
+      {
+        "hide": "all"
+      }
     ]
   },
-  "meet_tousetsu": {
-    "title": "黄家の女官",
+  "meet_luca": {
+    "title": "近衛隊長ルカ",
     "lines": [
-      {"bg": "pond"},
-      {"show": "tousetsu", "pos": "right", "expr": "angry"},
-      {"char": "tousetsu", "text": "朱慧月様。このようなところで何を。"},
-      {"show": "reirin_k", "pos": "left", "expr": "surprised"},
-      {"char": "reirin_k", "text": "冬雪……！"},
-      {"char": "tousetsu", "expr": "think", "text": "……わたくしの名を、そのように呼ばれる覚えはございませんが。"},
-      {"char": "reirin_k", "expr": "sad", "text": "（いけない。今のわたくしは慧月様なのでした）"},
-      {"char": "tousetsu", "expr": "normal", "text": "玲琳様のお庭を荒らすおつもりなら、容赦はいたしません。"},
-      {"char": "reirin_k", "expr": "smile", "text": "荒らすだなんて。池の泥さらいをお手伝いしたいだけですわ。"}
+      {
+        "bg": "canal"
+      },
+      {
+        "show": "luca",
+        "pos": "right",
+        "expr": "normal"
+      },
+      {
+        "char": "luca",
+        "text": "お前がヴィオレッタか。監視役を仰せつかった、近衛のルカだ。"
+      },
+      {
+        "show": "violetta",
+        "pos": "left",
+        "expr": "normal"
+      },
+      {
+        "char": "violetta",
+        "text": "あら、ご苦労さま。監視なさるなら、ついでに桶でも持ってくださる？"
+      },
+      {
+        "char": "luca",
+        "expr": "surprised",
+        "text": "……は？"
+      },
+      {
+        "char": "violetta",
+        "expr": "smile",
+        "text": "ゴンドラ乗り場の泥さらい。人手はいくらあっても足りませんもの。"
+      },
+      {
+        "hide": "all"
+      }
     ]
   },
-  "shinu_appears": {
-    "title": "鷲官長",
+  "amalia_visits": {
+    "title": "アマーリアの訪問",
     "lines": [
-      {"bg": "hinagu"},
-      {"show": "shinu", "pos": "right", "expr": "normal"},
-      {"char": "shinu", "text": "朱慧月。黄玲琳に危害を加えた疑いで、お前の身柄は鷲官の預かりとなっている。"},
-      {"show": "reirin_k", "pos": "left", "expr": "normal"},
-      {"char": "reirin_k", "text": "承知しておりますわ、鷲官長様。"},
-      {"char": "shinu", "expr": "think", "text": "……ずいぶん落ち着いているな。泣き喚くと聞いていたが。"},
-      {"char": "reirin_k", "expr": "smile", "text": "泣くより、落とし物を探すほうが先ですもの。どなたかの簪が、雨どいに。"},
-      {"char": "shinu", "expr": "think", "text": "（……妙な女だ）"}
+      {
+        "bg": "glassworks"
+      },
+      {
+        "show": "amalia",
+        "pos": "right",
+        "expr": "sad"
+      },
+      {
+        "char": "amalia",
+        "text": "ヴィオレッタ様……！ あの、わたし、あの夜のことを謝りたくて……。"
+      },
+      {
+        "show": "violetta",
+        "pos": "left",
+        "expr": "think"
+      },
+      {
+        "char": "violetta",
+        "text": "謝るようなことがありまして？"
+      },
+      {
+        "char": "amalia",
+        "expr": "normal",
+        "text": "殿下にいただいたガラスの指輪を、工房で落としてしまったんです。でも誰も探してくれなくて……。"
+      },
+      {
+        "char": "violetta",
+        "expr": "smile",
+        "text": "まあ。でしたら、わたくしが落とし物を拾って差し上げますわ。下働きの仕事ですもの。"
+      },
+      {
+        "hide": "all"
+      }
     ]
   },
-  "keigetsu_taunts": {
-    "title": "胡蝶の姿をしたネズミ",
+  "beatrice_test": {
+    "title": "女官長の試験",
     "lines": [
-      {"bg": "hinagu"},
-      {"show": "keigetsu_r", "pos": "right", "expr": "smile"},
-      {"char": "keigetsu_r", "text": "ごきげんよう、どぶネズミさん。その体の居心地はいかが？"},
-      {"show": "reirin_k", "pos": "left", "expr": "smile"},
-      {"char": "reirin_k", "text": "とても快適ですわ、慧月様！ 朝から晩まで動いても、ちっとも疲れませんの。"},
-      {"char": "keigetsu_r", "expr": "surprised", "text": "は……？"},
-      {"char": "reirin_k", "expr": "normal", "text": "それより、わたくしの体は熱を出しやすいので、どうか温かくしてお休みくださいね。"},
-      {"char": "keigetsu_r", "expr": "angry", "text": "~~っ！ なによそれ！ もういいわ、呪符で閉じ込めてあげる！"}
+      {
+        "bg": "palazzo"
+      },
+      {
+        "show": "beatrice",
+        "pos": "right",
+        "expr": "normal"
+      },
+      {
+        "char": "beatrice",
+        "text": "女官長のベアトリーチェです。最近、妙な下働きがいると聞きましてね。"
+      },
+      {
+        "show": "violetta",
+        "pos": "left",
+        "expr": "normal"
+      },
+      {
+        "char": "beatrice",
+        "text": "宝物庫の錠前をすべて外しなさい。できなければ、ここから出ていっていただきます。"
+      },
+      {
+        "effect": "shake"
+      },
+      {
+        "char": "violetta",
+        "expr": "smile",
+        "text": "望むところですわ。錠前の一つや二つ、ほどいてみせましょう。"
+      },
+      {
+        "hide": "all"
+      }
     ]
   },
-  "before_tea": {
-    "title": "雛女の茶会",
+  "before_ball": {
+    "title": "舞踏会の準備",
     "lines": [
-      {"bg": "hall"},
-      {"show": "riri", "pos": "left", "expr": "sad"},
-      {"char": "riri", "text": "慧月様、雛女様がたの茶会にお呼びが……絶対に嫌がらせです……。"},
-      {"show": "reirin_k", "pos": "right", "expr": "smile"},
-      {"char": "reirin_k", "text": "まあ、お茶会！ 茶器を磨くお手伝いもできるかしら。"},
-      {"char": "riri", "expr": "surprised", "text": "そっちですか!?"}
+      {
+        "bg": "ballroom"
+      },
+      {
+        "show": "nina",
+        "pos": "right",
+        "expr": "surprised"
+      },
+      {
+        "char": "nina",
+        "text": "お嬢様、大変です！ 今夜の舞踏会の銀器が、ぜんぶ曇ってます！"
+      },
+      {
+        "show": "violetta",
+        "pos": "left",
+        "expr": "think"
+      },
+      {
+        "char": "violetta",
+        "text": "……誰かの仕業かしら。けれど、犯人捜しはあと。今は磨くのが先決ですわ。"
+      },
+      {
+        "hide": "all"
+      }
     ]
   },
-  "before_boss": {
-    "title": "皇太子",
+  "before_prince": {
+    "title": "王太子の御前",
     "lines": [
-      {"bg": "hall"},
-      {"show": "gyoumei", "pos": "right", "expr": "angry"},
-      {"char": "gyoumei", "text": "朱慧月。玲琳に何をした。"},
-      {"show": "reirin_k", "pos": "left", "expr": "normal"},
-      {"char": "reirin_k", "text": "殿下……。"},
-      {"char": "gyoumei", "expr": "think", "text": "……その目。どこかで――。"},
-      {"char": "reirin_k", "expr": "smile", "text": "（気づいてくださらなくても構いません。わたくしは、わたくしのやり方で）"},
-      {"char": "reirin_k", "text": "殿下。わたくしの働きを、どうかご覧くださいませ。"}
+      {
+        "bg": "ballroom"
+      },
+      {
+        "show": "leonardo",
+        "pos": "right",
+        "expr": "normal"
+      },
+      {
+        "char": "leonardo",
+        "text": "宮殿中で噂になっている。働き者の「悪役令嬢」がいると。"
+      },
+      {
+        "show": "violetta",
+        "pos": "left",
+        "expr": "normal"
+      },
+      {
+        "char": "violetta",
+        "text": "あら、殿下。わたくしはただ、言いつけを守っているだけですわ。"
+      },
+      {
+        "char": "leonardo",
+        "expr": "think",
+        "text": "……ならば最後の仕事だ。床を清め、アマーリア嬢の指輪をここへ。"
+      },
+      {
+        "hide": "all"
+      }
     ]
   },
   "ch1_end": {
-    "title": "第一章 終幕",
+    "title": "第一章 終",
     "lines": [
-      {"bg": "hinagu_night"},
-      {"show": "gyoumei", "pos": "right", "expr": "think"},
-      {"char": "gyoumei", "text": "……見事だった。どぶネズミと呼ばれる者の働きとは思えぬほどに。"},
-      {"show": "reirin_k", "pos": "left", "expr": "smile"},
-      {"char": "reirin_k", "text": "もったいないお言葉ですわ。"},
-      {"hide": "gyoumei"},
-      {"show": "keigetsu_r", "pos": "right", "expr": "sad"},
-      {"char": "keigetsu_r", "text": "（どうして……あの子は、どんな体でも愛されるの……）"},
-      {"text": "胡蝶とネズミのとりかえ伝は、まだ始まったばかり。"},
-      {"text": "― 第一章 おわり ―\n（提案用デモはここまでです）"}
+      {
+        "bg": "carnival"
+      },
+      {
+        "show": "amalia",
+        "pos": "left",
+        "expr": "smile"
+      },
+      {
+        "char": "amalia",
+        "text": "わたしの指輪……！ ヴィオレッタ様、ありがとうございます！"
+      },
+      {
+        "show": "leonardo",
+        "pos": "right",
+        "expr": "think"
+      },
+      {
+        "char": "leonardo",
+        "text": "……ヴィオレッタ。あの夜の件、私はもう一度調べ直すべきかもしれない。"
+      },
+      {
+        "hide": "all"
+      },
+      {
+        "show": "violetta",
+        "pos": "center",
+        "expr": "smile"
+      },
+      {
+        "char": "violetta",
+        "text": "どうぞご自由に。わたくしは明日も、宮殿をぴかぴかにするだけですわ！"
+      },
+      {
+        "hide": "all"
+      },
+      {
+        "bg": "black"
+      },
+      {
+        "text": "――第一章 おわり――\n（提案用デモはここまでです）"
+      }
     ]
   }
 }

@@ -2,9 +2,9 @@
 //
 // 1行の書式（どれか1つのキーを持つオブジェクト）:
 //   {"bg": "town"}                                  背景を切り替え
-//   {"show": "reirin", "pos": "left|center|right", "expr": "smile"}  立ち絵を出す
-//   {"hide": "reirin"}                                立ち絵を消す（"all" で全員）
-//   {"char": "reirin", "expr": "smile", "text": "…"}   セリフ（未表示なら自動で出す）
+//   {"show": "violetta", "pos": "left|center|right", "expr": "smile"}  立ち絵を出す
+//   {"hide": "violetta"}                                立ち絵を消す（"all" で全員）
+//   {"char": "violetta", "expr": "smile", "text": "…"}   セリフ（未表示なら自動で出す）
 //   {"text": "…"}                                   ナレーション
 //   {"choice": [{"text": "…", "goto": "label", "set": {"flag": true}}]}
 //   {"label": "name"} / {"goto": "name"}            ジャンプ

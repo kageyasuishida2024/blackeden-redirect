@@ -1,9 +1,10 @@
 {
-  "hinagu": { "name": "雛宮", "image": "assets/bg/hinagu.jpg", "css": "radial-gradient(120% 80% at 50% 0%, #f7d9a8 0%, #c2503f 45%, #3a0f16 100%)" },
-  "hinagu_night": { "name": "乞巧節の夜", "image": "assets/bg/hinagu_night.jpg", "css": "linear-gradient(180deg, #070a22 0%, #1d1a4a 50%, #5a1e3a 100%)" },
-  "borohut": { "name": "雛宮の片隅のぼろ屋", "image": "assets/bg/borohut.jpg", "css": "linear-gradient(180deg, #5b5146 0%, #3a322a 55%, #1e1a16 100%)" },
-  "garden": { "name": "裏庭", "image": "assets/bg/garden.jpg", "css": "linear-gradient(180deg, #bfe3c9 0%, #7fae6e 50%, #3e5a2e 100%)" },
-  "pond": { "name": "池のほとり", "image": "assets/bg/pond.jpg", "css": "radial-gradient(90% 70% at 50% 65%, #c9f2ef 0%, #5aa6b0 45%, #1d3d52 100%)" },
-  "hall": { "name": "宮殿の広間", "image": "assets/bg/hall.jpg", "css": "radial-gradient(110% 80% at 50% 20%, #ffe3a6 0%, #b8322e 45%, #2a0a0e 100%)" },
+  "palazzo": { "name": "水の都の王宮", "image": "assets/bg/palazzo.jpg", "css": "radial-gradient(120% 80% at 50% 0%, #f3e2b8 0%, #3f7f8c 45%, #0e2233 100%)" },
+  "carnival": { "name": "仮面舞踏会の夜", "image": "assets/bg/carnival.jpg", "css": "linear-gradient(180deg, #07081f 0%, #2a1a4f 50%, #6a1e3e 100%)" },
+  "attic": { "name": "使用人部屋（屋根裏）", "image": "assets/bg/attic.jpg", "css": "linear-gradient(180deg, #5b5146 0%, #3a322a 55%, #1e1a16 100%)" },
+  "market": { "name": "運河沿いの市場", "image": "assets/bg/market.jpg", "css": "linear-gradient(180deg, #ffe6b5 0%, #d98b4a 50%, #5a2e1e 100%)" },
+  "canal": { "name": "ゴンドラ乗り場", "image": "assets/bg/canal.jpg", "css": "radial-gradient(90% 70% at 50% 65%, #c9f2ef 0%, #3d8fa0 45%, #10304a 100%)" },
+  "glassworks": { "name": "ガラス工房", "image": "assets/bg/glassworks.jpg", "css": "radial-gradient(80% 70% at 50% 70%, #ffd27a 0%, #c0541e 45%, #2a0e08 100%)" },
+  "ballroom": { "name": "宮殿の大広間", "image": "assets/bg/ballroom.jpg", "css": "radial-gradient(110% 80% at 50% 20%, #fff0c2 0%, #7a2a52 45%, #1a0a1e 100%)" },
   "black": { "name": "暗転", "css": "#000" }
 }
